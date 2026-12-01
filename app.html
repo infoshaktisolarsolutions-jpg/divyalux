@@ -272,6 +272,10 @@ input{flex:1;background:transparent;border:0;outline:0;color:var(--ink);font:500
   $('lang').addEventListener('click', () => { lang = lang === 'hi' ? 'en' : 'hi'; LS('dv-lang', lang); applyLang(); });
   applyLang();
   function show(id) { document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id)); }
+  // warm up both portals in the background while the person types, so Log in answers quickly
+  let warmed = false;
+  function warm() { if (warmed) return; warmed = true; setTimeout(() => { try { ready('vendor'); ready('staff'); } catch (e) {} }, 300); }
+  document.addEventListener('focusin', e => { if (e.target && /^(mob|pin|su-mob|fp-mob)$/.test(e.target.id)) warm(); });
   // a portal frame; the portal's own page (inside Google's frames) talks to us with postMessage
   function frame(role, visible) {
     if (!frames[role]) {
@@ -485,6 +489,7 @@ input{flex:1;background:transparent;border:0;outline:0;color:var(--ink);font:500
     if (role === 'vendor' || role === 'staff') { frame(role, false); pushLogin(role, LS('dv-name'), LS('dv-mob')); if (lockOn()) lockNow(() => openApp(role, LS('dv-name'))); else openApp(role, LS('dv-name')); }
     else if (location.hash === '#signup') openSignup();
     else show('login');
+    if (role !== 'vendor' && role !== 'staff') warm();
   }, 700);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
