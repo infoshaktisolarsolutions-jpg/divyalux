@@ -88,6 +88,7 @@ input{flex:1;background:transparent;border:0;outline:0;color:var(--ink);font:500
 .seg{display:flex;gap:8px;margin:6px 0 4px}.seg button{flex:1;padding:11px 8px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 13px system-ui,sans-serif;cursor:pointer}.seg button.on{border-color:var(--g);background:rgba(52,211,153,.14);color:var(--g)}
 #su .hide{display:none}
 img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#oh{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9999;display:none;align-items:center;gap:8px;background:#12352c;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.4)}#oh.on{display:flex}#oh span{flex:1}#oh button{border:0;border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer}#oh-go{background:var(--g);color:#05261b}#oh-x{background:transparent;color:var(--ink);font-size:18px}
 </style>
 <script>
 // "Install app" like any downloadable web app (Chrome/Edge: one tap; iPhone: Share → Add to Home Screen)
@@ -245,6 +246,7 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
   <div class="stage" id="stage"><div class="ld" id="ld"><span class="spin"></span><span data-en="Opening your account…" data-hi="आपका अकाउंट खुल रहा है…">Opening your account…</span></div></div>
 </section>
 
+<div id="oh"><span data-en="Office page blank? It needs a one-time Google sign-in." data-hi="ऑफ़िस पेज खाली है? एक बार Google साइन-इन चाहिए।">Office page blank? It needs a one-time Google sign-in.</span><button id="oh-go" type="button" data-en="Open & sign in" data-hi="खोलें और साइन-इन करें">Open &amp; sign in</button><button id="oh-x" type="button" aria-label="Close">×</button></div>
 <script>
 {
   const URLS = {
@@ -495,7 +497,13 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
   });
   $('eye').addEventListener('click', () => { const p = $('pin'); p.type = p.type === 'password' ? 'text' : 'password'; $('eye').textContent = p.type === 'password' ? tr('show') : tr('hide'); });
   // office (admin) opens inside the app too; 'Open in browser' stays in the menu as a fallback
-  function openOffice() { LS('dv-role', 'admin'); LS('dv-name', ''); openApp('admin', ''); $('m-ext').style.display = ''; }
+  function openOffice() {
+    LS('dv-role', 'admin'); LS('dv-name', ''); openApp('admin', ''); $('m-ext').style.display = '';
+    // if Google sign-in is needed the office page stays blank inside the app: offer the browser after a few seconds
+    clearTimeout(openOffice.t); openOffice.t = setTimeout(() => { if ($('app').classList.contains('on') && frames.admin && !frames.admin.classList.contains('hide')) $('oh').classList.add('on'); }, 9000);
+  }
+  $('oh-go').addEventListener('click', () => { $('oh').classList.remove('on'); window.open(URLS.admin, '_blank'); });
+  $('oh-x').addEventListener('click', () => $('oh').classList.remove('on'));
   $('office').addEventListener('click', () => { if (lockOn()) lockNow(openOffice); else openOffice(); });
   $('m-ext').addEventListener('click', () => { $('menu').classList.remove('on'); window.open(URLS.admin, '_blank'); });
   $('mn').addEventListener('click', () => $('menu').classList.toggle('on'));
