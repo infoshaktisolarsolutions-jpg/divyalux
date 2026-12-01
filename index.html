@@ -293,7 +293,7 @@ input{flex:1;background:transparent;border:0;outline:0;color:var(--ink);font:500
     else if (hiddenAt && Date.now() - hiddenAt > 5 * 60 * 1000 && lockOn() && $('app').classList.contains('on')) lockNow(() => show('app'));
   });
   $('f').addEventListener('submit', async ev => {
-    ev.preventDefault();
+    ev.preventDefault(); askPush();
     const mobile = $('mob').value.replace(/\D/g, '').slice(-10), pin = $('pin').value.replace(/\D/g, '');
     $('er').textContent = '';
     if (mobile.length !== 10) { $('er').textContent = tr('mob10'); return; }
@@ -313,6 +313,8 @@ input{flex:1;background:transparent;border:0;outline:0;color:var(--ink);font:500
       }
     } finally { b.disabled = false; b.textContent = lang === 'hi' ? b.dataset.hi : b.dataset.en; }
   });
+  // ask for notifications the normal Android way (one system "Allow" popup), inside the tap itself
+  function askPush() { try { if (!('Notification' in window) || Notification.permission !== 'default') return; if (window.OneSignal && OneSignal.Notifications && OneSignal.Notifications.requestPermission) OneSignal.Notifications.requestPermission(); else Notification.requestPermission(); } catch (e) {} }
   // ---------- Push notifications (OneSignal): each phone is tagged with who logged in ----------
   const pushId = (role, name, mob) => role === 'vendor' ? 'v_' + String(name || '').toUpperCase().replace(/[^A-Z0-9]/g, '') : role === 'staff' ? 's_' + String(mob || '').replace(/\D/g, '').slice(-10) : '';
   function os(fn) { try { window.OneSignalDeferred = window.OneSignalDeferred || []; OneSignalDeferred.push(async O => { try { await fn(O); } catch (e) {} }); } catch (e) {} }
@@ -320,8 +322,6 @@ input{flex:1;background:transparent;border:0;outline:0;color:var(--ink);font:500
     const id = pushId(role, name, mob); if (!id || id.length < 3) return;
     os(async O => {
       await O.login(id); O.User.addTag('role', role);
-      if (O.Notifications.permission || LS('dv-np-no') || !O.Notifications.isPushSupported()) return;
-      setTimeout(() => { if ($('app').classList.contains('on')) $('np').classList.add('on'); }, 4000);
     });
   }
   $('np-y').addEventListener('click', () => { $('np').classList.remove('on'); os(async O => { await O.Notifications.requestPermission(); }); });
@@ -350,6 +350,7 @@ input{flex:1;background:transparent;border:0;outline:0;color:var(--ink);font:500
   $('fp-send').addEventListener('click', e => fpSend(e.currentTarget));
   $('fp-re').addEventListener('click', e => { $('fp-mob').value = fpMob; fpSend(e.currentTarget); });
   $('fp-go').addEventListener('click', async e => {
+    askPush();
     const otp = $('fp-otp').value.replace(/\D/g, ''), pin = $('fp-pin').value.replace(/\D/g, ''), b = e.currentTarget; $('fp-er').textContent = '';
     if (otp.length !== 6) { $('fp-er').textContent = tr('otp6'); return; }
     if (pin.length < 4) { $('fp-er').textContent = tr('pin4'); return; }
