@@ -108,15 +108,34 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 summary{cursor:pointer;font-weight:700}details p{color:var(--mut);margin:10px 0 0}
 .band{background:linear-gradient(135deg,rgba(52,211,153,.16),rgba(245,185,58,.12));border:1px solid var(--line);border-radius:22px;padding:30px;text-align:center}
 footer{padding:30px 0 40px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
-@media (max-width:560px){header.top nav .s{display:none}.hero{padding-top:40px}}
+@media (max-width:560px){header.top nav a.s{display:none}.hero{padding-top:40px}}
 </style>
+<script>
+// "Install app" like any downloadable web app (Chrome/Edge: one tap; iPhone: Share → Add to Home Screen)
+(function () {
+  var deferred = null, standalone = false;
+  try { standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone; } catch (e) {}
+  function btns() { return document.querySelectorAll('[data-install]'); }
+  function showAll(on) { btns().forEach(function (b) { b.style.display = on ? '' : 'none'; }); }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; if (!standalone) showAll(true); });
+  window.addEventListener('appinstalled', function () { deferred = null; showAll(false); });
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
+  document.addEventListener('DOMContentLoaded', function () {
+    if (ios && !standalone) showAll(true);
+    btns().forEach(function (b) { b.addEventListener('click', async function () {
+      if (deferred) { deferred.prompt(); try { await deferred.userChoice; } catch (e) {} deferred = null; showAll(false); }
+      else if (ios) alert('To install: tap the Share button, then "Add to Home Screen".');
+    }); });
+  });
+})();
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><symbol id="sun" viewBox="0 0 64 64"><circle cx="32" cy="32" r="13" fill="#f5b93a"/><g stroke="#f5b93a" stroke-width="4" stroke-linecap="round"><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6"/></g></symbol></svg>
 
 <header class="top"><div class="wrap">
   <svg class="sun" aria-hidden="true"><use href="#sun"/></svg><b>Divyalux</b>
-  <nav><a class="btn s" href="app.html">Log in</a><a class="btn p" href="app.html#signup">Create account</a></nav>
+  <nav><button class="btn s" data-install style="display:none">📲 Install app</button><a class="btn s" href="app.html">Log in</a><a class="btn p" href="app.html#signup">Create account</a></nav>
 </div></header>
 
 <main>
@@ -124,7 +143,7 @@ footer{padding:30px 0 40px;color:var(--mut);font-size:14px;border-top:1px solid 
   <span class="pill">☀️ Trusted partner for net metering in all UP</span>
   <h1>Solar net metering in Uttar Pradesh — <span>apply, track and pay online</span></h1>
   <p class="lead">Submit your net metering file from your phone, follow every stage from indent to inspection, and pay by UPI. No calls, no office visits. Built for solar vendors and home owners.</p>
-  <div class="cta"><a class="btn p" href="app.html#signup">Create a free account</a><a class="btn s" href="#how">How it works</a></div>
+  <div class="cta"><a class="btn p" href="app.html#signup">Create a free account</a><button class="btn s" data-install style="display:none">📲 Install the app</button><a class="btn s" href="#how">How it works</a></div>
   <p class="hi" lang="hi" style="margin-top:18px">नेट मीटरिंग फाइल अब मोबाइल से भेजें, हर स्टेज ऐप में देखें और UPI से पेमेंट करें — बिना कॉल, बिना ऑफ़िस जाए।</p>
   <div class="trust"><span>📍 <b>All of UP</b> served</span><span>📄 Documents uploaded in-app</span><span>🔔 Live stage updates</span><span>🔒 PIN + fingerprint security</span></div>
 </div></div>
