@@ -1,391 +1,192 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Net Metering in Uttar Pradesh – Apply Online, Track & Pay | Divyalux Solar</title>
+<meta name="description" content="Apply for solar net metering anywhere in Uttar Pradesh. Submit your file online, track every stage (indent, meter, configuration, inspection) and pay by UPI — no calls, no office visits. For solar vendors and home owners.">
+<meta name="keywords" content="net metering, net metering UP, net metering Uttar Pradesh, net metering Lucknow, solar net meter application, PM Surya Ghar net metering, UPPCL net metering, LESA net metering, solar meter installation, नेट मीटरिंग, सोलर नेट मीटर, नेट मीटर आवेदन">
+<link rel="canonical" href="https://infoshaktisolarsolutions-jpg.github.io/divyalux/">
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0b1f1a">
-<meta name="description" content="Divyalux - net metering services app for vendors, staff and office.">
-<title>Divyalux</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Net Metering in Uttar Pradesh – Divyalux Solar">
+<meta property="og:description" content="Submit, track and pay for your solar net metering file online. Trusted partner for net metering in all UP.">
+<meta property="og:url" content="https://infoshaktisolarsolutions-jpg.github.io/divyalux/">
+<meta property="og:image" content="https://infoshaktisolarsolutions-jpg.github.io/divyalux/icons/icon-512.png">
+<meta property="og:locale" content="en_IN">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
-window.OneSignalDeferred = window.OneSignalDeferred || [];
-OneSignalDeferred.push(async function (OneSignal) {
-  await OneSignal.init({
-    appId: 'a85f2cf4-baf4-4126-804d-b8b4af19c544',
-    serviceWorkerPath: 'divyalux/sw.js',
-    serviceWorkerParam: { scope: '/divyalux/' },
-    notifyButton: { enable: false },
-    promptOptions: { slidedown: { prompts: [] } }
-  });
-});
+  // opened from the home-screen icon -> go straight into the app
+  try { if (matchMedia('(display-mode: standalone)').matches || /[?&]app=1/.test(location.search)) location.replace('app.html'); } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://infoshaktisolarsolutions-jpg.github.io/divyalux/#business",
+      "name": "Divyalux Solar",
+      "alternateName": "Divyalux Net Metering Service",
+      "description": "Solar net metering file service for Uttar Pradesh: net meter application, indent, meter installation follow-up, configuration, inspection, name correction, load enhancement and address change.",
+      "url": "https://infoshaktisolarsolutions-jpg.github.io/divyalux/",
+      "logo": "https://infoshaktisolarsolutions-jpg.github.io/divyalux/icons/icon-512.png",
+      "email": "info.shaktisolarsolutions@gmail.com",
+      "parentOrganization": {"@type": "Organization", "name": "Divya Jyoti LED Lights"},
+      "areaServed": {"@type": "State", "name": "Uttar Pradesh"},
+      "address": {"@type": "PostalAddress", "addressLocality": "Lucknow", "addressRegion": "Uttar Pradesh", "addressCountry": "IN"},
+      "slogan": "Trusted partner for net metering in all UP",
+      "knowsAbout": ["Net metering", "Rooftop solar", "PM Surya Ghar Muft Bijli Yojana", "UPPCL"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Net metering services",
+        "itemListElement": [
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Net metering application and follow-up"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Solar inspection file"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Load enhancement"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Name correction on electricity connection"}},
+          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Address and mobile number update"}}
+        ]
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Divyalux",
+      "url": "https://infoshaktisolarsolutions-jpg.github.io/divyalux/app.html",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Android, iOS, Windows, macOS",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
+      "description": "Create an account, submit net metering files with documents, track each stage and pay online."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "What is net metering?", "acceptedAnswer": {"@type": "Answer", "text": "Net metering lets a home with rooftop solar send extra electricity to the grid. A bi-directional (net) meter records both the units you take from the grid and the units you export, and you pay only for the difference."}},
+        {"@type": "Question", "name": "How do I apply for net metering in Uttar Pradesh with Divyalux?", "acceptedAnswer": {"@type": "Answer", "text": "Create a free account in the Divyalux app, choose the service, upload the electricity bill and feasibility, and submit. You can track every stage in the app and pay by UPI."}},
+        {"@type": "Question", "name": "Which documents are needed for net metering?", "acceptedAnswer": {"@type": "Answer", "text": "For a net metering file Divyalux needs the latest electricity bill and the feasibility. For an inspection file the feasibility is needed. The app shows the exact list for each service before you submit."}},
+        {"@type": "Question", "name": "Can a home owner apply directly, or only solar vendors?", "acceptedAnswer": {"@type": "Answer", "text": "Both. Solar vendors and installers can manage all their customers' files in one place, and home owners can create an account and submit their own file."}},
+        {"@type": "Question", "name": "Which districts do you serve?", "acceptedAnswer": {"@type": "Answer", "text": "Divyalux works across Uttar Pradesh. Select your district when you create your account."}},
+        {"@type": "Question", "name": "How do I pay?", "acceptedAnswer": {"@type": "Answer", "text": "Pay by any UPI app from inside the Divyalux app and enter the UTR number. Your receipt and full ledger are always available in the app."}}
+      ]
+    }
+  ]
+}
 </script>
 <style>
-/* VOICE: calm, trustworthy fintech-style business app
-   IDEA: one front door for Divyalux - mobile + PIN, and the right portal opens by itself
-   PICTURE: the brand sun over a single login card
-   COLOUR and TYPE: deep green night + mint + warm sun gold, system font
-   LAYOUT: splash -> login card -> full-screen portal with a slim app bar */
-:root{color-scheme:dark;--bg:#0b1f1a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--ink:#eafff6;--mut:#9fc7b8;--g:#34d399;--g2:#0f9d6b;--sun:#f5b93a;--err:#ff8a8a}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-.scr{position:fixed;inset:0;display:none}.scr.on{display:flex}
-#splash{align-items:center;justify-content:center;flex-direction:column;gap:14px}
-#splash .logo{width:96px;height:96px;animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.06)}}
-#login,#lock,#setlock{overflow:auto;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
-  background:radial-gradient(600px 400px at 50% -10%,rgba(52,211,153,.22),transparent),radial-gradient(500px 300px at 100% 110%,rgba(245,185,58,.14),transparent)}
-.box{width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center}
-.logo{width:76px;height:76px}
-h1{margin:10px 0 0;font-size:30px;letter-spacing:.4px}
-.tag{color:var(--mut);margin:2px 0 24px;text-align:center;font-size:14px}
-.card{width:100%;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
-.card h2{margin:0 0 4px;font-size:19px}.card p{margin:0 0 16px;color:var(--mut);font-size:13.5px}
-label{display:block;font-size:13px;color:var(--mut);margin:12px 0 6px}
-.in{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:0 12px}
-.in:focus-within{border-color:var(--g)}
-.in span{color:var(--mut);font-size:15px}
-input{flex:1;background:transparent;border:0;outline:0;color:var(--ink);font:500 17px/1 system-ui,sans-serif;padding:14px 0;letter-spacing:.5px}
-.eye{border:0;background:none;color:var(--mut);font-size:13px;cursor:pointer;padding:8px 0}
-.btn{width:100%;margin-top:18px;border:0;border-radius:14px;min-height:50px;background:linear-gradient(135deg,var(--g),var(--g2));color:#05261a;font:700 16px system-ui,sans-serif;cursor:pointer}
-.btn:disabled{opacity:.6}
-.err{min-height:20px;margin-top:10px;color:var(--err);font-size:13.5px;text-align:center}
-.row{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:13px;color:var(--mut)}
-.chk{display:flex;align-items:center;gap:8px;cursor:pointer}
-.chk input{width:18px;height:18px;flex:none;accent-color:var(--g);padding:0}
-.office{margin-top:18px;width:100%;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;min-height:48px;font:600 15px system-ui,sans-serif;cursor:pointer}
-.lang{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 13px system-ui,sans-serif;cursor:pointer;min-height:36px}
-.foot{margin-top:18px;color:var(--mut);font-size:12px;text-align:center}.foot a{color:var(--mut)}
-#app{flex-direction:column;background:var(--bg)}
-.bar{flex:none;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid var(--line)}
-.bar .logo{width:28px;height:28px}
-.bar b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar button{border:0;background:var(--card);color:inherit;border-radius:12px;min-width:40px;min-height:40px;font:inherit;font-size:15px;cursor:pointer}
-.stage{position:relative;flex:1}
-.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b1f1a}
-.stage iframe.hide{visibility:hidden}
-.ld{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--mut);font-size:14px;background:var(--bg);transition:opacity .35s}
-.ld.off{opacity:0;pointer-events:none}
-.scr.on{animation:fade .28s ease}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}}
-.menu{position:absolute;right:12px;top:calc(56px + env(safe-area-inset-top));z-index:5;background:#12302a;border:1px solid var(--line);border-radius:14px;padding:6px;display:none;min-width:200px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
-.menu.on{display:block}
-.menu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:12px;border-radius:10px;font:15px system-ui,sans-serif;cursor:pointer}
-.menu button:hover{background:var(--card)}
-.spin{width:22px;height:22px;border:3px solid rgba(255,255,255,.2);border-top-color:var(--g);border-radius:50%;animation:sp 1s linear infinite;display:inline-block;vertical-align:middle}
-@keyframes sp{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){#splash .logo,.spin{animation:none}}
-.lnk{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0;opacity:.9}
-#fp .hide{display:none}
-#np{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;background:#12352c;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
-#np.on{display:block;animation:fade .3s ease}#np b{display:block;margin-bottom:4px}#np p{margin:0 0 10px;color:var(--mut);font-size:13px}
-#np .r{display:flex;gap:8px}#np button{flex:1;border:0;border-radius:12px;padding:11px;font-weight:700;cursor:pointer}#np .y{background:var(--g);color:#05261b}#np .n{background:transparent;color:var(--ink);border:1px solid var(--line)}
+:root{color-scheme:dark;--bg:#0b1f1a;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.12);--ink:#eafff6;--mut:#a7cbbd;--g:#34d399;--g2:#0f9d6b;--sun:#f5b93a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+a{color:var(--g)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(11,31,26,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:10px;height:62px}
+header.top b{font-size:19px;letter-spacing:.3px}header.top nav{margin-left:auto;display:flex;gap:10px}
+.sun{width:34px;height:34px}
+.btn{display:inline-block;padding:12px 20px;border-radius:14px;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn.p{background:linear-gradient(135deg,var(--g),var(--g2));color:#05261b}.btn.s{border:1px solid var(--line);color:var(--ink)}
+.hero{padding:64px 0 48px;background:radial-gradient(700px 420px at 15% -10%,rgba(52,211,153,.22),transparent),radial-gradient(600px 360px at 100% 0,rgba(245,185,58,.16),transparent)}
+.hero h1{font-size:clamp(30px,5.2vw,50px);line-height:1.12;margin:0 0 14px;max-width:760px}
+.hero h1 span{color:var(--sun)}
+.hero p.lead{font-size:clamp(16px,2.2vw,19px);color:var(--mut);max-width:640px;margin:0 0 26px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.pill{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mut);margin-bottom:18px}
+.trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px;color:var(--mut);font-size:14px}.trust b{color:var(--ink)}
+section{padding:54px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,3.4vw,32px);margin:0 0 8px}.sub{color:var(--mut);margin:0 0 28px;max-width:680px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h3{margin:6px 0 6px;font-size:18px}.card p{margin:0;color:var(--mut);font-size:15px}
+.ic{font-size:26px}
+.steps{counter-reset:s}.steps .card{position:relative;padding-top:26px}
+.steps .card:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:18px;width:30px;height:30px;border-radius:50%;background:var(--g);color:#05261b;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hi{color:var(--mut);font-size:15px}
+.dist{display:flex;flex-wrap:wrap;gap:8px}.dist span{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--mut)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}details p{color:var(--mut);margin:10px 0 0}
+.band{background:linear-gradient(135deg,rgba(52,211,153,.16),rgba(245,185,58,.12));border:1px solid var(--line);border-radius:22px;padding:30px;text-align:center}
+footer{padding:30px 0 40px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:560px){header.top nav .s{display:none}.hero{padding-top:40px}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
-<symbol id="sun" viewBox="0 0 100 100"><circle cx="50" cy="50" r="22" fill="url(#sg)"/><g stroke="#f5b93a" stroke-width="5" stroke-linecap="round"><path d="M50 8v12M50 80v12M8 50h12M80 50h12M20 20l8 8M72 72l8 8M80 20l-8 8M28 72l-8 8"/></g></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute"><symbol id="sun" viewBox="0 0 64 64"><circle cx="32" cy="32" r="13" fill="#f5b93a"/><g stroke="#f5b93a" stroke-width="4" stroke-linecap="round"><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6"/></g></symbol></svg>
 
-<section class="scr on" id="splash"><svg class="logo"><use href="#sun"/></svg><b style="font-size:22px">Divyalux</b></section>
+<header class="top"><div class="wrap">
+  <svg class="sun" aria-hidden="true"><use href="#sun"/></svg><b>Divyalux</b>
+  <nav><a class="btn s" href="app.html">Log in</a><a class="btn p" href="app.html#signup">Create account</a></nav>
+</div></header>
 
-<section class="scr" id="login">
-  <button class="lang" id="lang" type="button" aria-label="Language">हिंदी</button>
-  <div class="box">
-    <svg class="logo"><use href="#sun"/></svg>
-    <h1>Divyalux</h1>
-    <p class="tag">Trusted partner for net metering in all UP</p>
-    <form class="card" id="f" autocomplete="on">
-      <h2 data-en="Login" data-hi="लॉगिन">Login</h2>
-      <p data-en="Vendor ho ya staff, apna mobile number aur PIN daaliye." data-hi="वेंडर हों या स्टाफ़, अपना मोबाइल नंबर और PIN डालिए।">Vendor ho ya staff, apna mobile number aur PIN daaliye.</p>
-      <label for="mob" data-en="Mobile number" data-hi="मोबाइल नंबर">Mobile number</label>
-      <div class="in"><span>+91</span><input id="mob" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10 ank ka number" required></div>
-      <label for="pin" data-en="PIN" data-hi="PIN">PIN</label>
-      <div class="in"><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="••••" required><button type="button" class="eye" id="eye">Dikhao</button></div>
-      <div class="row"><label class="chk"><input type="checkbox" id="rem" checked> <span data-en="Login yaad rakho" data-hi="लॉगिन याद रखें">Login yaad rakho</span></label><button type="button" class="lnk" id="fpb" data-en="PIN bhool gaye?" data-hi="PIN भूल गए?">PIN bhool gaye?</button></div>
-      <button class="btn" id="go" type="submit" data-en="Login" data-hi="लॉगिन करें">Login</button>
-      <div class="err" id="er" role="alert"></div>
-    </form>
-    <button class="office" id="office" type="button" data-en="🔐 Office login (Admin)" data-hi="🔐 ऑफ़िस लॉगिन (Admin)">🔐 Office login (Admin)</button>
-    <p class="foot">Divyalux Solar · a brand of Divya Jyoti LED Lights<br><a href="privacy.html">Privacy policy</a></p>
+<main>
+<div class="hero"><div class="wrap">
+  <span class="pill">☀️ Trusted partner for net metering in all UP</span>
+  <h1>Solar net metering in Uttar Pradesh — <span>apply, track and pay online</span></h1>
+  <p class="lead">Submit your net metering file from your phone, follow every stage from indent to inspection, and pay by UPI. No calls, no office visits. Built for solar vendors and home owners.</p>
+  <div class="cta"><a class="btn p" href="app.html#signup">Create a free account</a><a class="btn s" href="#how">How it works</a></div>
+  <p class="hi" lang="hi" style="margin-top:18px">नेट मीटरिंग फाइल अब मोबाइल से भेजें, हर स्टेज ऐप में देखें और UPI से पेमेंट करें — बिना कॉल, बिना ऑफ़िस जाए।</p>
+  <div class="trust"><span>📍 <b>All of UP</b> served</span><span>📄 Documents uploaded in-app</span><span>🔔 Live stage updates</span><span>🔒 PIN + fingerprint security</span></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <h2>Services</h2>
+  <p class="sub">Everything around your rooftop solar connection, handled end to end.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">⚡</div><h3>Net metering</h3><p>Application, indent, net meter, configuration and inspection — tracked stage by stage.</p></div>
+    <div class="card"><div class="ic">🔍</div><h3>Inspection</h3><p>Inspection file with the feasibility, followed up until it is cleared.</p></div>
+    <div class="card"><div class="ic">📈</div><h3>Load enhancement</h3><p>Increase the sanctioned load so it matches your solar plant.</p></div>
+    <div class="card"><div class="ic">✍️</div><h3>Name &amp; address correction</h3><p>Correct the name, address or mobile number on your electricity connection.</p></div>
+    <div class="card"><div class="ic">🔌</div><h3>New connection &amp; COT</h3><p>New connections and change of ownership, filed and tracked in the app.</p></div>
+    <div class="card"><div class="ic">🏠</div><h3>PM Surya Ghar homes</h3><p>Net metering support for homes installing solar under PM Surya Ghar Muft Bijli Yojana.</p></div>
   </div>
-</section>
+</div></section>
 
-<section class="scr" id="fp">
-  <div class="box">
-    <svg class="logo"><use href="#sun"/></svg>
-    <h1 style="font-size:24px" data-en="PIN bhool gaye?" data-hi="PIN भूल गए?">PIN bhool gaye?</h1>
-    <p class="tag" data-en="Aapke recovery email par free OTP aayega. Email app ke Profile / PIN page me jodein." data-hi="आपके रिकवरी ईमेल पर मुफ़्त OTP आएगा। ईमेल ऐप के Profile / PIN पेज में जोड़ें।">Aapke recovery email par free OTP aayega. Email app ke Profile / PIN page me jodein.</p>
-    <div class="card">
-      <div id="fp1">
-        <label for="fp-mob" data-en="Mobile number" data-hi="मोबाइल नंबर">Mobile number</label>
-        <div class="in"><span>+91</span><input id="fp-mob" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10 ank ka number"></div>
-        <button class="btn" id="fp-send" type="button" data-en="OTP bhejo" data-hi="OTP भेजें">OTP bhejo</button>
-      </div>
-      <div id="fp2" class="hide">
-        <p id="fp-to"></p>
-        <label for="fp-otp">OTP</label>
-        <div class="in"><input id="fp-otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 ank" style="letter-spacing:6px"></div>
-        <label for="fp-pin" data-en="Naya PIN (4-6 ank)" data-hi="नया PIN (4-6 अंक)">Naya PIN (4-6 ank)</label>
-        <div class="in"><input id="fp-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="••••"></div>
-        <label for="fp-pin2" data-en="Naya PIN dobara" data-hi="नया PIN दोबारा">Naya PIN dobara</label>
-        <div class="in"><input id="fp-pin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="••••"></div>
-        <button class="btn" id="fp-go" type="button" data-en="PIN badlo aur login karo" data-hi="PIN बदलें और लॉगिन करें">PIN badlo aur login karo</button>
-        <p style="text-align:center;margin:10px 0 0"><button type="button" class="lnk" id="fp-re" data-en="OTP dobara bhejo" data-hi="OTP दोबारा भेजें">OTP dobara bhejo</button></p>
-      </div>
-      <div class="err" id="fp-er" role="alert"></div>
-    </div>
-    <button class="office" id="fp-back" type="button" data-en="← Login par wapas" data-hi="← लॉगिन पर वापस">← Login par wapas</button>
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">Four simple steps — just like ordering on any app.</p>
+  <div class="grid steps">
+    <div class="card"><h3>Create your account</h3><p>Sign up with your mobile number and email in a minute. Verify with a one-time code and set your PIN.</p></div>
+    <div class="card"><h3>Send your file</h3><p>Pick the service, enter the account number, upload the bill and feasibility from your camera.</p></div>
+    <div class="card"><h3>Track every stage</h3><p>See exactly where your file is — indent, meter, configuration, inspection, completed — with phone notifications.</p></div>
+    <div class="card"><h3>Pay online</h3><p>Pay by any UPI app and get your receipt and full ledger in the app.</p></div>
   </div>
-</section>
+</div></section>
 
-<section class="scr" id="lock">
-  <div class="box">
-    <svg class="logo"><use href="#sun"/></svg>
-    <h1 style="font-size:24px">Divyalux locked</h1>
-    <p class="tag" id="lk-who"></p>
-    <div class="card" style="text-align:center">
-      <button class="btn" id="lk-bio" type="button" style="margin-top:0">🔓 Fingerprint / screen lock se kholo</button>
-      <label for="lk-pin" style="text-align:left">Ya App passcode</label>
-      <div class="in"><input id="lk-pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off"></div>
-      <button class="btn" id="lk-go" type="button">Kholo</button>
-      <div class="err" id="lk-er" role="alert"></div>
-    </div>
-    <button class="office" id="lk-out" type="button">Logout karke dobara login</button>
+<section id="who"><div class="wrap">
+  <h2>For solar vendors and home owners</h2>
+  <div class="grid">
+    <div class="card"><h3>Solar vendors &amp; installers</h3><p>Manage all your customers' files in one place, bulk-upload, share a tracking link with each customer, download your ledger and receipts, and get alerts the moment a file moves.</p></div>
+    <div class="card"><h3>Home owners</h3><p>Installed solar at home? Submit your own net metering file, upload documents and follow the progress yourself — no middleman calls.</p></div>
   </div>
-</section>
+</div></section>
 
-<section class="scr" id="setlock">
-  <div class="box">
-    <svg class="logo"><use href="#sun"/></svg>
-    <h1 style="font-size:24px">App ko surakshit karein</h1>
-    <p class="tag">Paytm jaisa: app kholte waqt fingerprint ya passcode maangega, taaki phone kisi aur ke haath lage to bhi aapka hisaab safe rahe.</p>
-    <div class="card">
-      <button class="btn" id="sl-bio" type="button" style="margin-top:0">👆 Fingerprint / screen lock lagao</button>
-      <label for="sl-pin">Ya 4–6 ank ka App passcode banao</label>
-      <div class="in"><input id="sl-pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="new-password"></div>
-      <button class="btn" id="sl-go" type="button">Passcode lagao</button>
-      <div class="err" id="sl-er" role="alert"></div>
-    </div>
-    <button class="office" id="sl-skip" type="button">Abhi nahi</button>
-  </div>
-</section>
+<section id="areas"><div class="wrap">
+  <h2>Net metering across Uttar Pradesh</h2>
+  <p class="sub">We work in every district of UP, including:</p>
+  <div class="dist"><span>Lucknow</span><span>Kanpur</span><span>Prayagraj</span><span>Varanasi</span><span>Ayodhya</span><span>Gorakhpur</span><span>Bareilly</span><span>Agra</span><span>Meerut</span><span>Ghaziabad</span><span>Noida</span><span>Aligarh</span><span>Moradabad</span><span>Jhansi</span><span>Sitapur</span><span>Barabanki</span><span>Unnao</span><span>Raebareli</span><span>Hardoi</span><span>Sultanpur</span></div>
+</div></section>
 
-<section class="scr" id="app">
-  <div class="bar"><svg class="logo"><use href="#sun"/></svg><b id="ttl">Divyalux</b><button id="rl" aria-label="Refresh">⟳</button><button id="mn" aria-label="Menu">⋮</button></div>
-  <div class="menu" id="menu"><button id="m-lock">🔒 App lock</button><button id="m-out">Logout</button><button id="m-priv">Privacy policy</button></div>
-  <div class="stage" id="stage"><div class="ld" id="ld"><span class="spin"></span><span>Aapka khata khul raha hai…</span></div></div>
-</section>
+<section id="faq"><div class="wrap">
+  <h2>Frequently asked questions</h2>
+  <details><summary>What is net metering?</summary><p>Net metering lets a home with rooftop solar send extra electricity to the grid. A bi-directional (net) meter records the units you take and the units you export, and you pay only for the difference.</p></details>
+  <details><summary>How do I apply for net metering in UP with Divyalux?</summary><p>Create a free account, choose the service, upload the electricity bill and feasibility, and submit. You can track every stage in the app and pay by UPI.</p></details>
+  <details><summary>Which documents are needed?</summary><p>For net metering: the latest electricity bill and the feasibility. For inspection: the feasibility. The app shows the exact list for each service before you submit.</p></details>
+  <details><summary>Can a home owner apply directly?</summary><p>Yes. Both solar vendors and home owners can create an account and submit files.</p></details>
+  <details><summary>How do I pay?</summary><p>Pay by any UPI app from inside the Divyalux app and enter the UTR number. Your receipt and ledger are always available in the app.</p></details>
+  <details><summary>नेट मीटरिंग के लिए आवेदन कैसे करें?</summary><p>Divyalux ऐप में मुफ़्त अकाउंट बनाएँ, सर्विस चुनें, बिजली बिल और फिज़िबिलिटी अपलोड करें और फाइल भेजें। हर स्टेज ऐप में दिखेगा और पेमेंट UPI से होगा।</p></details>
+</div></section>
 
-<div id="np" role="dialog" aria-live="polite"><b data-en="🔔 Updates turant paayein" data-hi="🔔 अपडेट तुरंत पाएँ">🔔 Updates turant paayein</b><p data-en="File ka stage badle ya payment mile to phone par notification aayegi, app band ho tab bhi." data-hi="फाइल का स्टेज बदले या पेमेंट मिले तो फोन पर सूचना आएगी, ऐप बंद हो तब भी।">File ka stage badle ya payment mile to phone par notification aayegi, app band ho tab bhi.</p><div class="r"><button class="n" id="np-n" type="button" data-en="Abhi nahi" data-hi="अभी नहीं">Abhi nahi</button><button class="y" id="np-y" type="button" data-en="Chalu karo" data-hi="चालू करें">Chalu karo</button></div></div>
-<script>
-{
-  const URLS = {
-    vendor: 'https://script.google.com/macros/s/AKfycby86zV_ooq4pfxRSmyIWOScBZVXYyS8e0CDhH0pdr4JEJAINJUDMfjROFD_bXrwyoZ0bg/exec',
-    staff:  'https://script.google.com/macros/s/AKfycbxn4Bq-m9NbW5zIKMI0X5m7yiUel5wE5Dnlg0SExeI5U6A2Ukh_qDO80X8DdCPJKjhb/exec',
-    admin:  'https://script.google.com/macros/s/AKfycbxS-g1_mC95htOTEVT-93RhB87UIzCGKXXj6qOV3ZWYQhd1TDa5P9KnJCkCAhPiHJSs3Q/exec'
-  };
-  const NAMES = { vendor: 'Vendor', staff: 'Staff' };
-  const $ = id => document.getElementById(id);
-  const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } };
-  const frames = {}, wins = {}, waiters = [];
+<section><div class="wrap"><div class="band">
+  <h2>Start your net metering file today</h2>
+  <p class="sub" style="margin:0 auto 20px">Free account · Works on any phone or laptop · Hindi &amp; English</p>
+  <a class="btn p" href="app.html#signup">Create a free account</a> <a class="btn s" href="app.html">Log in</a>
+</div></div></section>
+</main>
 
-  // ---------- Hindi / English ----------
-  const MSG = {
-    mob10: ['10 ank ka mobile number daaliye.', '10 अंकों का मोबाइल नंबर डालिए।'],
-    pin4: ['PIN 4 se 8 ank ka hota hai.', 'PIN 4 से 8 अंकों का होता है।'],
-    nopin: ['Aapka PIN abhi bana nahi hai. Divyalux office se PIN lijiye.', 'आपका PIN अभी नहीं बना है। Divyalux ऑफ़िस से PIN लीजिए।'],
-    net: ['Internet ya server se jawab nahi aaya. Dobara koshish kijiye.', 'इंटरनेट या सर्वर से जवाब नहीं आया। दोबारा कोशिश कीजिए।'],
-    bad: ['Mobile number ya PIN galat hai.', 'मोबाइल नंबर या PIN गलत है।'],
-    nf: ['Ye mobile number Divyalux me registered nahi hai.', 'यह मोबाइल नंबर Divyalux में रजिस्टर्ड नहीं है।'],
-    otpto: ['OTP bheja gaya: ', 'OTP भेजा गया: '],
-    otp6: ['6 ank ka OTP daaliye.', '6 अंक का OTP डालिए।'],
-    same: ['Dono PIN ek jaise nahi hain.', 'दोनों PIN एक जैसे नहीं हैं।']
-  };
-  let lang = LS('dv-lang') || 'en';
-  const tr = k => MSG[k][lang === 'hi' ? 1 : 0];
-  function applyLang() {
-    document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
-    document.querySelectorAll('[data-en]').forEach(el => { el.textContent = lang === 'hi' ? el.dataset.hi : el.dataset.en; });
-    $('lang').textContent = lang === 'hi' ? 'English' : 'हिंदी';
-  }
-  $('lang').addEventListener('click', () => { lang = lang === 'hi' ? 'en' : 'hi'; LS('dv-lang', lang); applyLang(); });
-  applyLang();
-  function show(id) { document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id)); }
-  // a portal frame; the portal's own page (inside Google's frames) talks to us with postMessage
-  function frame(role, visible) {
-    if (!frames[role]) {
-      const f = document.createElement('iframe');
-      f.title = 'Divyalux ' + NAMES[role]; f.allow = 'camera; clipboard-write'; f.src = URLS[role];
-      $('stage').appendChild(f); frames[role] = f;
-    }
-    Object.keys(frames).forEach(r => frames[r].classList.toggle('hide', r !== role || !visible));
-    return frames[role];
-  }
-  window.addEventListener('message', e => {
-    if (!/\.googleusercontent\.com$/.test(new URL(e.origin).hostname)) return;
-    const d = e.data || {}; if (!d.dvPortal) return;
-    if (d.ready) { wins[d.dvPortal] = e.source; if (!frames[d.dvPortal].classList.contains('hide')) $('ld').classList.add('off'); }
-    for (let i = waiters.length - 1; i >= 0; i--) if (waiters[i].role === d.dvPortal && waiters[i].test(d)) { waiters[i].done(d); waiters.splice(i, 1); }
-  });
-  function wait(role, test, ms) {
-    return new Promise(res => { const w = { role, test, done: res }; waiters.push(w); setTimeout(() => { const i = waiters.indexOf(w); if (i > -1) { waiters.splice(i, 1); res(null); } }, ms); });
-  }
-  async function ready(role) {
-    if (wins[role]) return true;
-    frame(role, false);
-    return !!(await wait(role, d => d.ready, 25000));
-  }
-  async function tryLogin(role, mobile, pin) {
-    if (!(await ready(role))) return { ok: false, reason: 'net' };
-    const p = wait(role, d => 'ok' in d, 30000);
-    wins[role].postMessage({ dvLogin: { mobile, pin } }, '*');
-    return (await p) || { ok: false, reason: 'net' };
-  }
-  function openApp(role, name) {
-    $('ttl').textContent = (name ? name + ' · ' : '') + NAMES[role];
-    $('ld').classList.toggle('off', !!wins[role]);
-    frame(role, true); show('app');
-    setTimeout(() => $('ld').classList.add('off'), 12000);
-  }
-  // ---------- App lock (fingerprint / screen lock via WebAuthn, or an app passcode) ----------
-  const enc = s => new TextEncoder().encode(s);
-  const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
-  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-  async function sha(s) { return b64(await crypto.subtle.digest('SHA-256', enc(s))); }
-  const lockOn = () => !!(LS('dv-lock-cred') || LS('dv-lock-hash'));
-  const bioOK = async () => !!(window.PublicKeyCredential && PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable());
-  async function setBio() {
-    const cred = await navigator.credentials.create({ publicKey: {
-      challenge: crypto.getRandomValues(new Uint8Array(32)), rp: { name: 'Divyalux' },
-      user: { id: crypto.getRandomValues(new Uint8Array(16)), name: LS('dv-name') || 'user', displayName: LS('dv-name') || 'Divyalux user' },
-      pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
-      authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' }, timeout: 60000 } });
-    LS('dv-lock-cred', b64(cred.rawId));
-  }
-  async function bioUnlock() {
-    await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)),
-      allowCredentials: [{ type: 'public-key', id: unb64(LS('dv-lock-cred')) }], userVerification: 'required', timeout: 60000 } });
-  }
-  let afterUnlock = null, hiddenAt = 0, fails = 0;
-  function lockNow(then) { afterUnlock = then; $('lk-who').textContent = LS('dv-name') || ''; $('lk-pin').value = ''; $('lk-er').textContent = '';
-    $('lk-bio').style.display = LS('dv-lock-cred') ? '' : 'none'; show('lock'); if (LS('dv-lock-cred')) $('lk-bio').click(); }
-  function unlocked() { fails = 0; const f = afterUnlock; afterUnlock = null; if (f) f(); }
-  $('lk-bio').addEventListener('click', async () => { try { await bioUnlock(); unlocked(); } catch (e) { $('lk-er').textContent = 'Fingerprint nahi hua. Passcode daaliye ya dobara koshish kijiye.'; } });
-  $('lk-go').addEventListener('click', async () => {
-    const h = LS('dv-lock-hash'); if (!h) { $('lk-er').textContent = 'Passcode set nahi hai. Fingerprint use kijiye.'; return; }
-    if (await sha(LS('dv-lock-salt') + $('lk-pin').value) === h) unlocked();
-    else { fails++; $('lk-pin').value = ''; $('lk-er').textContent = fails >= 5 ? 'Bahut baar galat. Logout karke mobile aur PIN se dobara login kijiye.' : 'Passcode galat hai.'; if (fails >= 5) $('lk-out').click(); }
-  });
-  $('lk-out').addEventListener('click', () => { ['dv-lock-cred','dv-lock-hash','dv-lock-salt'].forEach(k => LS(k, null)); afterUnlock = null; $('m-out').click(); });
-  function askLock(then) { if (lockOn() || LS('dv-lock-skip')) { then(); return; } $('sl-er').textContent = ''; bioOK().then(ok => { $('sl-bio').style.display = ok ? '' : 'none'; }); afterUnlock = then; show('setlock'); }
-  $('sl-bio').addEventListener('click', async () => { try { await setBio(); unlocked(); } catch (e) { $('sl-er').textContent = 'Fingerprint set nahi hua. Passcode bana lijiye.'; } });
-  $('sl-go').addEventListener('click', async () => { const p = $('sl-pin').value.replace(/\D/g, ''); if (p.length < 4) { $('sl-er').textContent = '4 se 6 ank ka passcode daaliye.'; return; }
-    const salt = b64(crypto.getRandomValues(new Uint8Array(16))); LS('dv-lock-salt', salt); LS('dv-lock-hash', await sha(salt + p)); $('sl-pin').value = ''; unlocked(); });
-  $('sl-skip').addEventListener('click', () => { LS('dv-lock-skip', '1'); unlocked(); });
-  $('m-lock').addEventListener('click', () => { $('menu').classList.remove('on'); LS('dv-lock-skip', null); if (lockOn()) lockNow(() => show('app')); else askLock(() => show('app')); });
-  // auto-lock after 5 minutes in the background (like banking apps)
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) hiddenAt = Date.now();
-    else if (hiddenAt && Date.now() - hiddenAt > 5 * 60 * 1000 && lockOn() && $('app').classList.contains('on')) lockNow(() => show('app'));
-  });
-  $('f').addEventListener('submit', async ev => {
-    ev.preventDefault(); askPush();
-    const mobile = $('mob').value.replace(/\D/g, '').slice(-10), pin = $('pin').value.replace(/\D/g, '');
-    $('er').textContent = '';
-    if (mobile.length !== 10) { $('er').textContent = tr('mob10'); return; }
-    if (pin.length < 4) { $('er').textContent = tr('pin4'); return; }
-    const b = $('go'); b.disabled = true; b.innerHTML = '<span class="spin"></span>';
-    try {
-      let r = await tryLogin('vendor', mobile, pin), role = 'vendor';
-      if (!r.ok && r.reason === 'notfound') { r = await tryLogin('staff', mobile, pin); role = 'staff'; }
-      if (r.ok) {
-        if ($('rem').checked) LS('dv-role', role); else LS('dv-role', null);
-        LS('dv-name', r.name || ''); $('pin').value = '';
-        openApp(role, r.name); frame(role, true); LS('dv-mob', mobile); pushLogin(role, r.name, mobile);
-        if ($('rem').checked) askLock(() => show('app'));
-      } else {
-        $('er').textContent = r.reason === 'nopin' ? tr('nopin') : r.reason === 'net' ? tr('net')
-          : (r.msg && /15|बहुत|Too many/i.test(r.msg) ? r.msg : tr('bad'));
-      }
-    } finally { b.disabled = false; b.textContent = lang === 'hi' ? b.dataset.hi : b.dataset.en; }
-  });
-  // ask for notifications the normal Android way (one system "Allow" popup), inside the tap itself
-  function askPush() { try { if (!('Notification' in window) || Notification.permission !== 'default') return; if (window.OneSignal && OneSignal.Notifications && OneSignal.Notifications.requestPermission) OneSignal.Notifications.requestPermission(); else Notification.requestPermission(); } catch (e) {} }
-  // ---------- Push notifications (OneSignal): each phone is tagged with who logged in ----------
-  const pushId = (role, name, mob) => role === 'vendor' ? 'v_' + String(name || '').toUpperCase().replace(/[^A-Z0-9]/g, '') : role === 'staff' ? 's_' + String(mob || '').replace(/\D/g, '').slice(-10) : '';
-  function os(fn) { try { window.OneSignalDeferred = window.OneSignalDeferred || []; OneSignalDeferred.push(async O => { try { await fn(O); } catch (e) {} }); } catch (e) {} }
-  function pushLogin(role, name, mob) {
-    const id = pushId(role, name, mob); if (!id || id.length < 3) return;
-    os(async O => {
-      await O.login(id); O.User.addTag('role', role);
-    });
-  }
-  $('np-y').addEventListener('click', () => { $('np').classList.remove('on'); os(async O => { await O.Notifications.requestPermission(); }); });
-  $('np-n').addEventListener('click', () => { $('np').classList.remove('on'); LS('dv-np-no', String(Date.now())); });
-  // ---------- Forgot PIN: free email OTP, through the vendor or staff portal ----------
-  let fpRole = '', fpMob = '';
-  async function fpAsk(role, mobile) {
-    if (!(await ready(role))) return { ok: false, reason: 'net' };
-    const p = wait(role, d => d.fp === 'start', 30000);
-    wins[role].postMessage({ dvForgotStart: { mobile } }, '*');
-    return (await p) || { ok: false, reason: 'net' };
-  }
-  async function fpSend(btn) {
-    const mobile = ($('fp-mob').value || '').replace(/\D/g, '').slice(-10); $('fp-er').textContent = '';
-    if (mobile.length !== 10) { $('fp-er').textContent = tr('mob10'); return; }
-    btn.disabled = true;
-    try {
-      let r = await fpAsk('vendor', mobile), role = 'vendor';
-      if (!r.ok && r.reason === 'notfound') { r = await fpAsk('staff', mobile); role = 'staff'; }
-      if (r.ok) { fpRole = role; fpMob = mobile; $('fp-to').textContent = tr('otpto') + (r.to || ''); $('fp1').classList.add('hide'); $('fp2').classList.remove('hide'); $('fp-otp').focus(); }
-      else $('fp-er').textContent = r.reason === 'net' ? tr('net') : r.reason === 'notfound' ? tr('nf') : String(r.msg || '').replace(/^Error:\s*/, '');
-    } finally { btn.disabled = false; }
-  }
-  $('fpb').addEventListener('click', () => { $('fp-mob').value = ($('mob').value || '').replace(/\D/g, ''); $('fp-er').textContent = ''; $('fp1').classList.remove('hide'); $('fp2').classList.add('hide'); show('fp'); });
-  $('fp-back').addEventListener('click', () => show('login'));
-  $('fp-send').addEventListener('click', e => fpSend(e.currentTarget));
-  $('fp-re').addEventListener('click', e => { $('fp-mob').value = fpMob; fpSend(e.currentTarget); });
-  $('fp-go').addEventListener('click', async e => {
-    askPush();
-    const otp = $('fp-otp').value.replace(/\D/g, ''), pin = $('fp-pin').value.replace(/\D/g, ''), b = e.currentTarget; $('fp-er').textContent = '';
-    if (otp.length !== 6) { $('fp-er').textContent = tr('otp6'); return; }
-    if (pin.length < 4) { $('fp-er').textContent = tr('pin4'); return; }
-    if (pin !== $('fp-pin2').value.replace(/\D/g, '')) { $('fp-er').textContent = tr('same'); return; }
-    b.disabled = true;
-    try {
-      const p = wait(fpRole, d => d.fp === 'finish', 30000);
-      wins[fpRole].postMessage({ dvForgotFinish: { mobile: fpMob, otp, pin } }, '*');
-      const r = (await p) || { ok: false, reason: 'net' };
-      if (r.ok) {
-        LS('dv-role', fpRole); LS('dv-name', r.name || ''); ['fp-otp','fp-pin','fp-pin2'].forEach(k => $(k).value = '');
-        LS('dv-mob', fpMob); openApp(fpRole, r.name); pushLogin(fpRole, r.name, fpMob); askLock(() => show('app'));
-      } else $('fp-er').textContent = r.reason === 'net' ? tr('net') : String(r.msg || '').replace(/^Error:\s*/, '');
-    } finally { b.disabled = false; }
-  });
-  $('eye').addEventListener('click', () => { const p = $('pin'); p.type = p.type === 'password' ? 'text' : 'password'; $('eye').textContent = p.type === 'password' ? 'Dikhao' : 'Chhupao'; });
-  $('office').addEventListener('click', () => { window.location.href = URLS.admin; });
-  $('mn').addEventListener('click', () => $('menu').classList.toggle('on'));
-  $('rl').addEventListener('click', () => { const r = LS('dv-role'); Object.keys(frames).forEach(k => { if (!frames[k].classList.contains('hide')) { delete wins[k]; frames[k].src = URLS[k]; } }); });
-  $('m-priv').addEventListener('click', () => { window.location.href = 'privacy.html'; });
-  $('m-out').addEventListener('click', () => {
-    $('menu').classList.remove('on');
-    Object.keys(wins).forEach(r => { try { wins[r].postMessage({ dvLogout: true }, '*'); } catch (e) {} });
-    os(async O => { await O.logout(); }); LS('dv-role', null); LS('dv-name', null); LS('dv-mob', null); ['dv-lock-cred','dv-lock-hash','dv-lock-salt','dv-lock-skip'].forEach(k => LS(k, null));
-    setTimeout(() => { Object.keys(frames).forEach(r => { frames[r].remove(); delete frames[r]; delete wins[r]; }); }, 800);
-    show('login');
-  });
-  // start: a remembered vendor/staff goes straight in (the portal restores its own session)
-  const role = LS('dv-role');
-  setTimeout(() => {
-    if (role === 'vendor' || role === 'staff') { frame(role, false); pushLogin(role, LS('dv-name'), LS('dv-mob')); if (lockOn()) lockNow(() => openApp(role, LS('dv-name'))); else openApp(role, LS('dv-name')); }
-    else show('login');
-  }, 700);
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-}
-</script>
+<footer><div class="wrap">
+  <b style="color:var(--ink)">Divyalux Solar</b> · a brand of Divya Jyoti LED Lights · Net metering services across Uttar Pradesh<br>
+  Email: <a href="mailto:info.shaktisolarsolutions@gmail.com">info.shaktisolarsolutions@gmail.com</a> · <a href="privacy.html">Privacy policy</a>
+</div></footer>
 </body>
 </html>

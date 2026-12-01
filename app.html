@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f1a">
+<meta name="description" content="Divyalux - net metering services app for vendors, staff and office.">
+<title>Divyalux</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+OneSignalDeferred.push(async function (OneSignal) {
+  await OneSignal.init({
+    appId: 'a85f2cf4-baf4-4126-804d-b8b4af19c544',
+    serviceWorkerPath: 'divyalux/sw.js',
+    serviceWorkerParam: { scope: '/divyalux/' },
+    notifyButton: { enable: false },
+    promptOptions: { slidedown: { prompts: [] } }
+  });
+});
+</script>
+<style>
+/* VOICE: calm, trustworthy fintech-style business app
+   IDEA: one front door for Divyalux - mobile + PIN, and the right portal opens by itself
+   PICTURE: the brand sun over a single login card
+   COLOUR and TYPE: deep green night + mint + warm sun gold, system font
+   LAYOUT: splash -> login card -> full-screen portal with a slim app bar */
+:root{color-scheme:dark;--bg:#0b1f1a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--ink:#eafff6;--mut:#9fc7b8;--g:#34d399;--g2:#0f9d6b;--sun:#f5b93a;--err:#ff8a8a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+.scr{position:fixed;inset:0;display:none}.scr.on{display:flex}
+#splash{align-items:center;justify-content:center;flex-direction:column;gap:14px}
+#splash .logo{width:96px;height:96px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+#login,#lock,#setlock,#fp,#su{overflow:auto;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+  background:radial-gradient(600px 400px at 50% -10%,rgba(52,211,153,.22),transparent),radial-gradient(500px 300px at 100% 110%,rgba(245,185,58,.14),transparent)}
+.box{width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center;margin:auto}
+.logo{width:76px;height:76px}
+h1{margin:10px 0 0;font-size:30px;letter-spacing:.4px}
+.tag{color:var(--mut);margin:2px 0 24px;text-align:center;font-size:14px}
+.card{width:100%;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.card h2{margin:0 0 4px;font-size:19px}.card p{margin:0 0 16px;color:var(--mut);font-size:13.5px}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 6px}
+.in{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:0 12px}
+.in:focus-within{border-color:var(--g)}
+.in span{color:var(--mut);font-size:15px}
+input{flex:1;background:transparent;border:0;outline:0;color:var(--ink);font:500 17px/1 system-ui,sans-serif;padding:14px 0;letter-spacing:.5px}
+.eye{border:0;background:none;color:var(--mut);font-size:13px;cursor:pointer;padding:8px 0}
+.btn{width:100%;margin-top:18px;border:0;border-radius:14px;min-height:50px;background:linear-gradient(135deg,var(--g),var(--g2));color:#05261a;font:700 16px system-ui,sans-serif;cursor:pointer}
+.btn:disabled{opacity:.6}
+.err{min-height:20px;margin-top:10px;color:var(--err);font-size:13.5px;text-align:center}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:13px;color:var(--mut)}
+.chk{display:flex;align-items:center;gap:8px;cursor:pointer}
+.chk input{width:18px;height:18px;flex:none;accent-color:var(--g);padding:0}
+.office{margin-top:18px;width:100%;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;min-height:48px;font:600 15px system-ui,sans-serif;cursor:pointer}
+.lang{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 13px system-ui,sans-serif;cursor:pointer;min-height:36px}
+.foot{margin-top:18px;color:var(--mut);font-size:12px;text-align:center}.foot a{color:var(--mut)}
+#app{flex-direction:column;background:var(--bg)}
+.bar{flex:none;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid var(--line)}
+.bar .logo{width:28px;height:28px}
+.bar b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{border:0;background:var(--card);color:inherit;border-radius:12px;min-width:40px;min-height:40px;font:inherit;font-size:15px;cursor:pointer}
+.stage{position:relative;flex:1}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b1f1a}
+.stage iframe.hide{visibility:hidden}
+.ld{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--mut);font-size:14px;background:var(--bg);transition:opacity .35s}
+.ld.off{opacity:0;pointer-events:none}
+.scr.on{animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.menu{position:absolute;right:12px;top:calc(56px + env(safe-area-inset-top));z-index:5;background:#12302a;border:1px solid var(--line);border-radius:14px;padding:6px;display:none;min-width:200px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.menu.on{display:block}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:12px;border-radius:10px;font:15px system-ui,sans-serif;cursor:pointer}
+.menu button:hover{background:var(--card)}
+.spin{width:22px;height:22px;border:3px solid rgba(255,255,255,.2);border-top-color:var(--g);border-radius:50%;animation:sp 1s linear infinite;display:inline-block;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#splash .logo,.spin{animation:none}}
+.lnk{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0;opacity:.9}
+#fp .hide{display:none}
+#np{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;background:#12352c;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
+#np.on{display:block;animation:fade .3s ease}#np b{display:block;margin-bottom:4px}#np p{margin:0 0 10px;color:var(--mut);font-size:13px}
+#np .r{display:flex;gap:8px}#np button{flex:1;border:0;border-radius:12px;padding:11px;font-weight:700;cursor:pointer}#np .y{background:var(--g);color:#05261b}#np .n{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn2{display:block;width:100%;margin-top:14px;padding:14px;border-radius:14px;border:1px solid var(--g);background:rgba(52,211,153,.08);color:var(--g);font:700 15px system-ui,sans-serif;cursor:pointer}
+.seg{display:flex;gap:8px;margin:6px 0 4px}.seg button{flex:1;padding:11px 8px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 13px system-ui,sans-serif;cursor:pointer}.seg button.on{border-color:var(--g);background:rgba(52,211,153,.14);color:var(--g)}
+#su .hide{display:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+<symbol id="sun" viewBox="0 0 100 100"><circle cx="50" cy="50" r="22" fill="url(#sg)"/><g stroke="#f5b93a" stroke-width="5" stroke-linecap="round"><path d="M50 8v12M50 80v12M8 50h12M80 50h12M20 20l8 8M72 72l8 8M80 20l-8 8M28 72l-8 8"/></g></symbol></defs></svg>
+
+<section class="scr on" id="splash"><svg class="logo"><use href="#sun"/></svg><b style="font-size:22px">Divyalux</b></section>
+
+<section class="scr" id="login">
+  <button class="lang" id="lang" type="button" aria-label="Language">हिंदी</button>
+  <div class="box">
+    <svg class="logo"><use href="#sun"/></svg>
+    <h1>Divyalux</h1>
+    <p class="tag">Trusted partner for net metering in all UP</p>
+    <form class="card" id="f" autocomplete="on">
+      <h2 data-en="Login" data-hi="लॉगिन">Login</h2>
+      <p data-en="Sign in with your registered mobile number and PIN." data-hi="अपने रजिस्टर्ड मोबाइल नंबर और PIN से लॉगिन करें।">Sign in with your registered mobile number and PIN.</p>
+      <label for="mob" data-en="Mobile number" data-hi="मोबाइल नंबर">Mobile number</label>
+      <div class="in"><span>+91</span><input id="mob" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit mobile number" required></div>
+      <label for="pin" data-en="PIN" data-hi="PIN">PIN</label>
+      <div class="in"><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="••••" required><button type="button" class="eye" id="eye">Show</button></div>
+      <div class="row"><label class="chk"><input type="checkbox" id="rem" checked> <span data-en="Keep me signed in" data-hi="लॉगिन बनाए रखें">Keep me signed in</span></label><button type="button" class="lnk" id="fpb" data-en="Forgot PIN?" data-hi="PIN भूल गए?">Forgot PIN?</button></div>
+      <button class="btn" id="go" type="submit" data-en="Log in" data-hi="लॉगिन करें">Log in</button>
+      <div class="err" id="er" role="alert"></div>
+    </form>
+    <button class="btn2" id="sub" type="button" data-en="New to Divyalux? Create a free account" data-hi="Divyalux पर नए हैं? मुफ़्त अकाउंट बनाएँ">New to Divyalux? Create a free account</button>
+    <button class="office" id="office" type="button" data-en="🔐 Office login" data-hi="🔐 ऑफ़िस लॉगिन">🔐 Office login</button>
+    <p class="foot">Divyalux Solar · a brand of Divya Jyoti LED Lights<br><a href="privacy.html">Privacy policy</a></p>
+  </div>
+</section>
+
+<section class="scr" id="su">
+  <div class="box">
+    <svg class="logo"><use href="#sun"/></svg>
+    <h1 style="font-size:24px" data-en="Create your free account" data-hi="अपना मुफ़्त अकाउंट बनाएँ">Create your free account</h1>
+    <p class="tag" data-en="Submit net metering files, track every stage and pay online — no calls, no office visits." data-hi="नेट मीटरिंग फाइल भेजें, हर स्टेज देखें और ऑनलाइन पेमेंट करें — बिना कॉल, बिना ऑफ़िस जाए।">Submit net metering files, track every stage and pay online — no calls, no office visits.</p>
+    <div class="card">
+      <div id="su1">
+        <label data-en="I am a" data-hi="मैं हूँ">I am a</label>
+        <div class="seg" role="radiogroup"><button type="button" class="on" data-t="vendor" data-en="Solar vendor / installer" data-hi="सोलर वेंडर / इंस्टॉलर">Solar vendor / installer</button><button type="button" data-t="customer" data-en="Home owner / customer" data-hi="घर मालिक / ग्राहक">Home owner / customer</button></div>
+        <label for="su-name" data-en="Full name" data-hi="पूरा नाम">Full name</label>
+        <div class="in"><input id="su-name" autocomplete="name" maxlength="60"></div>
+        <div id="su-firmw"><label for="su-firm" data-en="Firm / company name" data-hi="फर्म / कंपनी का नाम">Firm / company name</label>
+        <div class="in"><input id="su-firm" autocomplete="organization" maxlength="70"></div></div>
+        <label for="su-mob" data-en="Mobile number" data-hi="मोबाइल नंबर">Mobile number</label>
+        <div class="in"><span>+91</span><input id="su-mob" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit mobile number"></div>
+        <label for="su-mail" data-en="Email (OTP will be sent here)" data-hi="ईमेल (OTP यहीं आएगा)">Email (OTP will be sent here)</label>
+        <div class="in"><input id="su-mail" type="email" autocomplete="email" placeholder="name@gmail.com"></div>
+        <label for="su-dist" data-en="District" data-hi="जिला">District</label>
+        <div class="in"><input id="su-dist" list="dists" autocomplete="address-level2" maxlength="40" placeholder="Lucknow"></div>
+        <datalist id="dists"><option value="Agra"><option value="Aligarh"><option value="Ambedkar Nagar"><option value="Amethi"><option value="Amroha"><option value="Auraiya"><option value="Ayodhya"><option value="Azamgarh"><option value="Baghpat"><option value="Bahraich"><option value="Ballia"><option value="Balrampur"><option value="Banda"><option value="Barabanki"><option value="Bareilly"><option value="Basti"><option value="Bhadohi"><option value="Bijnor"><option value="Budaun"><option value="Bulandshahr"><option value="Chandauli"><option value="Chitrakoot"><option value="Deoria"><option value="Etah"><option value="Etawah"><option value="Farrukhabad"><option value="Fatehpur"><option value="Firozabad"><option value="Gautam Buddha Nagar"><option value="Ghaziabad"><option value="Ghazipur"><option value="Gonda"><option value="Gorakhpur"><option value="Hamirpur"><option value="Hapur"><option value="Hardoi"><option value="Hathras"><option value="Jalaun"><option value="Jaunpur"><option value="Jhansi"><option value="Kannauj"><option value="Kanpur Dehat"><option value="Kanpur Nagar"><option value="Kasganj"><option value="Kaushambi"><option value="Kheri"><option value="Kushinagar"><option value="Lalitpur"><option value="Lucknow"><option value="Maharajganj"><option value="Mahoba"><option value="Mainpuri"><option value="Mathura"><option value="Mau"><option value="Meerut"><option value="Mirzapur"><option value="Moradabad"><option value="Muzaffarnagar"><option value="Pilibhit"><option value="Pratapgarh"><option value="Prayagraj"><option value="Raebareli"><option value="Rampur"><option value="Saharanpur"><option value="Sambhal"><option value="Sant Kabir Nagar"><option value="Shahjahanpur"><option value="Shamli"><option value="Shravasti"><option value="Siddharthnagar"><option value="Sitapur"><option value="Sonbhadra"><option value="Sultanpur"><option value="Unnao"><option value="Varanasi"></datalist>
+        <label class="chk" style="margin-top:12px"><input type="checkbox" id="su-ok"> <span data-en="I agree to the terms and privacy policy" data-hi="मैं शर्तों और प्राइवेसी पॉलिसी से सहमत हूँ">I agree to the terms and privacy policy</span></label>
+        <button class="btn" id="su-send" type="button" data-en="Continue" data-hi="आगे बढ़ें">Continue</button>
+      </div>
+      <div id="su2" class="hide">
+        <p id="su-to"></p>
+        <label for="su-otp">OTP</label>
+        <div class="in"><input id="su-otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6-digit code" style="letter-spacing:6px"></div>
+        <label for="su-pin" data-en="Create a PIN (4–6 digits)" data-hi="PIN बनाएँ (4–6 अंक)">Create a PIN (4–6 digits)</label>
+        <div class="in"><input id="su-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="••••"></div>
+        <label for="su-pin2" data-en="Confirm PIN" data-hi="PIN दोबारा">Confirm PIN</label>
+        <div class="in"><input id="su-pin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="••••"></div>
+        <button class="btn" id="su-go" type="button" data-en="Create account" data-hi="अकाउंट बनाएँ">Create account</button>
+        <p style="text-align:center;margin:10px 0 0"><button type="button" class="lnk" id="su-edit" data-en="← Edit details" data-hi="← जानकारी बदलें">← Edit details</button></p>
+      </div>
+      <div class="err" id="su-er" role="alert"></div>
+    </div>
+    <button class="office" id="su-back" type="button" data-en="Already have an account? Log in" data-hi="पहले से अकाउंट है? लॉगिन करें">Already have an account? Log in</button>
+  </div>
+</section>
+
+<section class="scr" id="fp">
+  <div class="box">
+    <svg class="logo"><use href="#sun"/></svg>
+    <h1 style="font-size:24px" data-en="Reset your PIN" data-hi="PIN दोबारा बनाएँ">Reset your PIN</h1>
+    <p class="tag" data-en="We will send a one-time code to the recovery email saved in your account." data-hi="आपके अकाउंट में सेव रिकवरी ईमेल पर एक OTP भेजा जाएगा।">We will send a one-time code to the recovery email saved in your account.</p>
+    <div class="card">
+      <div id="fp1">
+        <label for="fp-mob" data-en="Mobile number" data-hi="मोबाइल नंबर">Mobile number</label>
+        <div class="in"><span>+91</span><input id="fp-mob" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit mobile number"></div>
+        <button class="btn" id="fp-send" type="button" data-en="Send OTP" data-hi="OTP भेजें">Send OTP</button>
+      </div>
+      <div id="fp2" class="hide">
+        <p id="fp-to"></p>
+        <label for="fp-otp">OTP</label>
+        <div class="in"><input id="fp-otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6-digit code" style="letter-spacing:6px"></div>
+        <label for="fp-pin" data-en="New PIN (4–6 digits)" data-hi="नया PIN (4–6 अंक)">New PIN (4–6 digits)</label>
+        <div class="in"><input id="fp-pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="••••"></div>
+        <label for="fp-pin2" data-en="Confirm new PIN" data-hi="नया PIN दोबारा">Confirm new PIN</label>
+        <div class="in"><input id="fp-pin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="••••"></div>
+        <button class="btn" id="fp-go" type="button" data-en="Reset PIN and log in" data-hi="PIN बदलें और लॉगिन करें">Reset PIN and log in</button>
+        <p style="text-align:center;margin:10px 0 0"><button type="button" class="lnk" id="fp-re" data-en="Resend OTP" data-hi="OTP दोबारा भेजें">Resend OTP</button></p>
+      </div>
+      <div class="err" id="fp-er" role="alert"></div>
+    </div>
+    <button class="office" id="fp-back" type="button" data-en="← Back to login" data-hi="← लॉगिन पर वापस">← Back to login</button>
+  </div>
+</section>
+
+<section class="scr" id="lock">
+  <div class="box">
+    <svg class="logo"><use href="#sun"/></svg>
+    <h1 style="font-size:24px" data-en="Divyalux is locked" data-hi="Divyalux लॉक है">Divyalux is locked</h1>
+    <p class="tag" id="lk-who"></p>
+    <div class="card" style="text-align:center">
+      <button class="btn" id="lk-bio" type="button" style="margin-top:0" data-en="🔓 Unlock with fingerprint / screen lock" data-hi="🔓 फिंगरप्रिंट / स्क्रीन लॉक से खोलें">🔓 Unlock with fingerprint / screen lock</button>
+      <label for="lk-pin" style="text-align:left" data-en="Or enter app passcode" data-hi="या ऐप पासकोड डालें">Or enter app passcode</label>
+      <div class="in"><input id="lk-pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off"></div>
+      <button class="btn" id="lk-go" type="button" data-en="Unlock" data-hi="खोलें">Unlock</button>
+      <div class="err" id="lk-er" role="alert"></div>
+    </div>
+    <button class="office" id="lk-out" type="button" data-en="Log out and sign in again" data-hi="लॉगआउट करके दोबारा लॉगिन करें">Log out and sign in again</button>
+  </div>
+</section>
+
+<section class="scr" id="setlock">
+  <div class="box">
+    <svg class="logo"><use href="#sun"/></svg>
+    <h1 style="font-size:24px" data-en="Secure your app" data-hi="ऐप को सुरक्षित करें">Secure your app</h1>
+    <p class="tag" data-en="Ask for your fingerprint or a passcode every time the app opens, so your account stays safe even if someone else uses your phone." data-hi="ऐप खुलने पर हर बार फिंगरप्रिंट या पासकोड माँगा जाएगा, ताकि फोन किसी और के हाथ में हो तब भी आपका अकाउंट सुरक्षित रहे।">Ask for your fingerprint or a passcode every time the app opens, so your account stays safe even if someone else uses your phone.</p>
+    <div class="card">
+      <button class="btn" id="sl-bio" type="button" style="margin-top:0" data-en="👆 Use fingerprint / screen lock" data-hi="👆 फिंगरप्रिंट / स्क्रीन लॉक लगाएँ">👆 Use fingerprint / screen lock</button>
+      <label for="sl-pin" data-en="Or create a 4–6 digit app passcode" data-hi="या 4–6 अंकों का ऐप पासकोड बनाएँ">Or create a 4–6 digit app passcode</label>
+      <div class="in"><input id="sl-pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="new-password"></div>
+      <button class="btn" id="sl-go" type="button" data-en="Set passcode" data-hi="पासकोड सेट करें">Set passcode</button>
+      <div class="err" id="sl-er" role="alert"></div>
+    </div>
+    <button class="office" id="sl-skip" type="button" data-en="Not now" data-hi="अभी नहीं">Not now</button>
+  </div>
+</section>
+
+<section class="scr" id="app">
+  <div class="bar"><svg class="logo"><use href="#sun"/></svg><b id="ttl">Divyalux</b><button id="rl" aria-label="Refresh">⟳</button><button id="mn" aria-label="Menu">⋮</button></div>
+  <div class="menu" id="menu"><button id="m-lock" data-en="🔒 App lock" data-hi="🔒 ऐप लॉक">🔒 App lock</button><button id="m-out" data-en="Log out" data-hi="लॉगआउट">Log out</button><button id="m-priv" data-en="Privacy policy" data-hi="प्राइवेसी पॉलिसी">Privacy policy</button></div>
+  <div class="stage" id="stage"><div class="ld" id="ld"><span class="spin"></span><span data-en="Opening your account…" data-hi="आपका अकाउंट खुल रहा है…">Opening your account…</span></div></div>
+</section>
+
+<script>
+{
+  const URLS = {
+    vendor: 'https://script.google.com/macros/s/AKfycby86zV_ooq4pfxRSmyIWOScBZVXYyS8e0CDhH0pdr4JEJAINJUDMfjROFD_bXrwyoZ0bg/exec',
+    staff:  'https://script.google.com/macros/s/AKfycbxn4Bq-m9NbW5zIKMI0X5m7yiUel5wE5Dnlg0SExeI5U6A2Ukh_qDO80X8DdCPJKjhb/exec',
+    admin:  'https://script.google.com/macros/s/AKfycbxS-g1_mC95htOTEVT-93RhB87UIzCGKXXj6qOV3ZWYQhd1TDa5P9KnJCkCAhPiHJSs3Q/exec'
+  };
+  const NAMES = { vendor: 'Vendor', staff: 'Staff' };
+  const $ = id => document.getElementById(id);
+  const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } };
+  const frames = {}, wins = {}, waiters = [];
+
+  // ---------- Hindi / English ----------
+  const MSG = {
+    mob10: ['Please enter a valid 10-digit mobile number.', 'कृपया सही 10 अंकों का मोबाइल नंबर डालें।'],
+    pin4: ['Your PIN has 4 to 8 digits.', 'PIN 4 से 8 अंकों का होता है।'],
+    nopin: ['Your PIN has not been set yet. Please use Forgot PIN or contact Divyalux.', 'आपका PIN अभी सेट नहीं है। "PIN भूल गए" दबाएँ या Divyalux से संपर्क करें।'],
+    net: ['We could not reach the server. Please check your internet and try again.', 'सर्वर से संपर्क नहीं हो पाया। इंटरनेट जाँचकर दोबारा कोशिश करें।'],
+    bad: ['Incorrect mobile number or PIN.', 'मोबाइल नंबर या PIN गलत है।'],
+    nf: ['This mobile number is not registered. Create a free account to get started.', 'यह मोबाइल नंबर रजिस्टर्ड नहीं है। शुरू करने के लिए मुफ़्त अकाउंट बनाएँ।'],
+    otpto: ['OTP sent to ', 'OTP भेजा गया: '],
+    otp6: ['Please enter the 6-digit OTP.', 'कृपया 6 अंकों का OTP डालें।'],
+    same: ['The two PINs do not match.', 'दोनों PIN मेल नहीं खाते।'],
+    name: ['Please enter your full name.', 'कृपया अपना पूरा नाम डालें।'],
+    firm: ['Please enter your firm / company name.', 'कृपया अपनी फर्म / कंपनी का नाम डालें।'],
+    mail: ['Please enter a valid email address.', 'कृपया सही ईमेल पता डालें।'],
+    dist: ['Please enter your district.', 'कृपया अपना जिला डालें।'],
+    terms: ['Please accept the terms to continue.', 'आगे बढ़ने के लिए शर्तें स्वीकार करें।'],
+    show: ['Show', 'दिखाएँ'], hide: ['Hide', 'छिपाएँ'],
+    bioErr: ['Fingerprint did not work. Enter your passcode or try again.', 'फिंगरप्रिंट नहीं चला। पासकोड डालें या दोबारा कोशिश करें।'],
+    noPass: ['No passcode is set. Please use your fingerprint.', 'पासकोड सेट नहीं है। फिंगरप्रिंट इस्तेमाल करें।'],
+    tooMany: ['Too many wrong attempts. Please log in again with your mobile number and PIN.', 'बहुत बार गलत। मोबाइल नंबर और PIN से दोबारा लॉगिन करें।'],
+    wrongPass: ['Incorrect passcode.', 'पासकोड गलत है।'],
+    bioSet: ['Fingerprint could not be set. Please create a passcode instead.', 'फिंगरप्रिंट सेट नहीं हुआ। पासकोड बना लीजिए।'],
+    pass4: ['Please enter a 4–6 digit passcode.', 'कृपया 4–6 अंकों का पासकोड डालें।'],
+    pin46: ['Please create a 4–6 digit PIN.', 'कृपया 4–6 अंकों का PIN बनाएँ।']
+  };
+  let lang = LS('dv-lang') || 'en';
+  const tr = k => MSG[k][lang === 'hi' ? 1 : 0];
+  function applyLang() {
+    document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
+    document.querySelectorAll('[data-en]').forEach(el => { el.textContent = lang === 'hi' ? el.dataset.hi : el.dataset.en; });
+    $('lang').textContent = lang === 'hi' ? 'English' : 'हिंदी';
+    const ey = $('eye'); if (ey) ey.textContent = $('pin').type === 'password' ? tr('show') : tr('hide');
+  }
+  $('lang').addEventListener('click', () => { lang = lang === 'hi' ? 'en' : 'hi'; LS('dv-lang', lang); applyLang(); });
+  applyLang();
+  function show(id) { document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id)); }
+  // a portal frame; the portal's own page (inside Google's frames) talks to us with postMessage
+  function frame(role, visible) {
+    if (!frames[role]) {
+      const f = document.createElement('iframe');
+      f.title = 'Divyalux ' + NAMES[role]; f.allow = 'camera; clipboard-write'; f.src = URLS[role];
+      $('stage').appendChild(f); frames[role] = f;
+    }
+    Object.keys(frames).forEach(r => frames[r].classList.toggle('hide', r !== role || !visible));
+    return frames[role];
+  }
+  window.addEventListener('message', e => {
+    if (!/\.googleusercontent\.com$/.test(new URL(e.origin).hostname)) return;
+    const d = e.data || {}; if (!d.dvPortal) return;
+    if (d.ready) { wins[d.dvPortal] = e.source; if (!frames[d.dvPortal].classList.contains('hide')) $('ld').classList.add('off'); }
+    for (let i = waiters.length - 1; i >= 0; i--) if (waiters[i].role === d.dvPortal && waiters[i].test(d)) { waiters[i].done(d); waiters.splice(i, 1); }
+  });
+  function wait(role, test, ms) {
+    return new Promise(res => { const w = { role, test, done: res }; waiters.push(w); setTimeout(() => { const i = waiters.indexOf(w); if (i > -1) { waiters.splice(i, 1); res(null); } }, ms); });
+  }
+  async function ready(role) {
+    if (wins[role]) return true;
+    frame(role, false);
+    return !!(await wait(role, d => d.ready, 25000));
+  }
+  async function tryLogin(role, mobile, pin) {
+    if (!(await ready(role))) return { ok: false, reason: 'net' };
+    const p = wait(role, d => 'ok' in d, 30000);
+    wins[role].postMessage({ dvLogin: { mobile, pin } }, '*');
+    return (await p) || { ok: false, reason: 'net' };
+  }
+  function openApp(role, name) {
+    $('ttl').textContent = (name ? name + ' · ' : '') + NAMES[role];
+    $('ld').classList.toggle('off', !!wins[role]);
+    frame(role, true); show('app');
+    setTimeout(() => $('ld').classList.add('off'), 12000);
+  }
+  // ---------- App lock (fingerprint / screen lock via WebAuthn, or an app passcode) ----------
+  const enc = s => new TextEncoder().encode(s);
+  const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  async function sha(s) { return b64(await crypto.subtle.digest('SHA-256', enc(s))); }
+  const lockOn = () => !!(LS('dv-lock-cred') || LS('dv-lock-hash'));
+  const bioOK = async () => !!(window.PublicKeyCredential && PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable());
+  async function setBio() {
+    const cred = await navigator.credentials.create({ publicKey: {
+      challenge: crypto.getRandomValues(new Uint8Array(32)), rp: { name: 'Divyalux' },
+      user: { id: crypto.getRandomValues(new Uint8Array(16)), name: LS('dv-name') || 'user', displayName: LS('dv-name') || 'Divyalux user' },
+      pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' }, timeout: 60000 } });
+    LS('dv-lock-cred', b64(cred.rawId));
+  }
+  async function bioUnlock() {
+    await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)),
+      allowCredentials: [{ type: 'public-key', id: unb64(LS('dv-lock-cred')) }], userVerification: 'required', timeout: 60000 } });
+  }
+  let afterUnlock = null, hiddenAt = 0, fails = 0;
+  function lockNow(then) { afterUnlock = then; $('lk-who').textContent = LS('dv-name') || ''; $('lk-pin').value = ''; $('lk-er').textContent = '';
+    $('lk-bio').style.display = LS('dv-lock-cred') ? '' : 'none'; show('lock'); if (LS('dv-lock-cred')) $('lk-bio').click(); }
+  function unlocked() { fails = 0; const f = afterUnlock; afterUnlock = null; if (f) f(); }
+  $('lk-bio').addEventListener('click', async () => { try { await bioUnlock(); unlocked(); } catch (e) { $('lk-er').textContent = tr('bioErr'); } });
+  $('lk-go').addEventListener('click', async () => {
+    const h = LS('dv-lock-hash'); if (!h) { $('lk-er').textContent = tr('noPass'); return; }
+    if (await sha(LS('dv-lock-salt') + $('lk-pin').value) === h) unlocked();
+    else { fails++; $('lk-pin').value = ''; $('lk-er').textContent = fails >= 5 ? tr('tooMany') : tr('wrongPass'); if (fails >= 5) $('lk-out').click(); }
+  });
+  $('lk-out').addEventListener('click', () => { ['dv-lock-cred','dv-lock-hash','dv-lock-salt'].forEach(k => LS(k, null)); afterUnlock = null; $('m-out').click(); });
+  function askLock(then) { if (lockOn() || LS('dv-lock-skip')) { then(); return; } $('sl-er').textContent = ''; bioOK().then(ok => { $('sl-bio').style.display = ok ? '' : 'none'; }); afterUnlock = then; show('setlock'); }
+  $('sl-bio').addEventListener('click', async () => { try { await setBio(); unlocked(); } catch (e) { $('sl-er').textContent = tr('bioSet'); } });
+  $('sl-go').addEventListener('click', async () => { const p = $('sl-pin').value.replace(/\D/g, ''); if (p.length < 4) { $('sl-er').textContent = tr('pass4'); return; }
+    const salt = b64(crypto.getRandomValues(new Uint8Array(16))); LS('dv-lock-salt', salt); LS('dv-lock-hash', await sha(salt + p)); $('sl-pin').value = ''; unlocked(); });
+  $('sl-skip').addEventListener('click', () => { LS('dv-lock-skip', '1'); unlocked(); });
+  $('m-lock').addEventListener('click', () => { $('menu').classList.remove('on'); LS('dv-lock-skip', null); if (lockOn()) lockNow(() => show('app')); else askLock(() => show('app')); });
+  // auto-lock after 5 minutes in the background (like banking apps)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) hiddenAt = Date.now();
+    else if (hiddenAt && Date.now() - hiddenAt > 5 * 60 * 1000 && lockOn() && $('app').classList.contains('on')) lockNow(() => show('app'));
+  });
+  $('f').addEventListener('submit', async ev => {
+    ev.preventDefault(); askPush();
+    const mobile = $('mob').value.replace(/\D/g, '').slice(-10), pin = $('pin').value.replace(/\D/g, '');
+    $('er').textContent = '';
+    if (mobile.length !== 10) { $('er').textContent = tr('mob10'); return; }
+    if (pin.length < 4) { $('er').textContent = tr('pin4'); return; }
+    const b = $('go'); b.disabled = true; b.innerHTML = '<span class="spin"></span>';
+    try {
+      let r = await tryLogin('vendor', mobile, pin), role = 'vendor';
+      if (!r.ok && r.reason === 'notfound') { r = await tryLogin('staff', mobile, pin); role = 'staff'; }
+      if (r.ok) {
+        if ($('rem').checked) LS('dv-role', role); else LS('dv-role', null);
+        LS('dv-name', r.name || ''); $('pin').value = '';
+        openApp(role, r.name); frame(role, true); LS('dv-mob', mobile); pushLogin(role, r.name, mobile);
+        if ($('rem').checked) askLock(() => show('app'));
+      } else {
+        $('er').textContent = r.reason === 'nopin' ? tr('nopin') : r.reason === 'net' ? tr('net')
+          : (r.msg && /15|बहुत|Too many/i.test(r.msg) ? r.msg : tr('bad'));
+      }
+    } finally { b.disabled = false; b.textContent = lang === 'hi' ? b.dataset.hi : b.dataset.en; }
+  });
+  // ask for notifications the normal Android way (one system "Allow" popup), inside the tap itself
+  function askPush() { try { if (!('Notification' in window) || Notification.permission !== 'default') return; if (window.OneSignal && OneSignal.Notifications && OneSignal.Notifications.requestPermission) OneSignal.Notifications.requestPermission(); else Notification.requestPermission(); } catch (e) {} }
+  // ---------- Push notifications (OneSignal): each phone is tagged with who logged in ----------
+  const pushId = (role, name, mob) => role === 'vendor' ? 'v_' + String(name || '').toUpperCase().replace(/[^A-Z0-9]/g, '') : role === 'staff' ? 's_' + String(mob || '').replace(/\D/g, '').slice(-10) : '';
+  function os(fn) { try { window.OneSignalDeferred = window.OneSignalDeferred || []; OneSignalDeferred.push(async O => { try { await fn(O); } catch (e) {} }); } catch (e) {} }
+  function pushLogin(role, name, mob) {
+    const id = pushId(role, name, mob); if (!id || id.length < 3) return;
+    os(async O => {
+      await O.login(id); O.User.addTag('role', role);
+    });
+  }
+  // ---------- Self sign-up (vendor or customer) through the vendor portal ----------
+  let suType = 'vendor', suMob = '';
+  document.querySelectorAll('#su .seg button').forEach(b => b.addEventListener('click', () => {
+    suType = b.dataset.t; document.querySelectorAll('#su .seg button').forEach(x => x.classList.toggle('on', x === b));
+    $('su-firmw').style.display = suType === 'vendor' ? '' : 'none';
+  }));
+  function openSignup() { $('su-er').textContent = ''; $('su1').classList.remove('hide'); $('su2').classList.add('hide'); show('su'); if (!wins.vendor) ready('vendor'); }
+  $('sub').addEventListener('click', openSignup);
+  $('su-back').addEventListener('click', () => show('login'));
+  $('su-edit').addEventListener('click', () => { $('su2').classList.add('hide'); $('su1').classList.remove('hide'); });
+  $('su-send').addEventListener('click', async e => {
+    const b = e.currentTarget, er = $('su-er'); er.textContent = '';
+    const o = { type: suType, name: $('su-name').value.trim(), firm: $('su-firm').value.trim(), mobile: $('su-mob').value.replace(/\D/g, '').slice(-10), email: $('su-mail').value.trim(), district: $('su-dist').value.trim() };
+    if (o.name.length < 3) { er.textContent = tr('name'); return; }
+    if (suType === 'vendor' && o.firm.length < 3) { er.textContent = tr('firm'); return; }
+    if (!/^[6-9]\d{9}$/.test(o.mobile)) { er.textContent = tr('mob10'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(o.email)) { er.textContent = tr('mail'); return; }
+    if (o.district.length < 2) { er.textContent = tr('dist'); return; }
+    if (!$('su-ok').checked) { er.textContent = tr('terms'); return; }
+    b.disabled = true;
+    try {
+      if (!(await ready('vendor'))) { er.textContent = tr('net'); return; }
+      const p = wait('vendor', d => d.su === 'start', 30000);
+      wins.vendor.postMessage({ dvSignupStart: o }, '*');
+      const r = (await p) || { ok: false, msg: tr('net') };
+      if (r.ok) { suMob = o.mobile; $('su-to').textContent = tr('otpto') + (r.to || ''); $('su1').classList.add('hide'); $('su2').classList.remove('hide'); $('su-otp').focus(); }
+      else er.textContent = r.msg || tr('net');
+    } finally { b.disabled = false; }
+  });
+  $('su-go').addEventListener('click', async e => {
+    askPush();
+    const b = e.currentTarget, er = $('su-er'), otp = $('su-otp').value.replace(/\D/g, ''), pin = $('su-pin').value.replace(/\D/g, ''); er.textContent = '';
+    if (otp.length !== 6) { er.textContent = tr('otp6'); return; }
+    if (pin.length < 4) { er.textContent = tr('pin46'); return; }
+    if (pin !== $('su-pin2').value.replace(/\D/g, '')) { er.textContent = tr('same'); return; }
+    b.disabled = true;
+    try {
+      const p = wait('vendor', d => d.su === 'finish', 40000);
+      wins.vendor.postMessage({ dvSignupFinish: { mobile: suMob, otp, pin } }, '*');
+      const r = (await p) || { ok: false, msg: tr('net') };
+      if (r.ok) {
+        LS('dv-role', 'vendor'); LS('dv-name', r.name || ''); LS('dv-mob', suMob); ['su-otp','su-pin','su-pin2'].forEach(k => $(k).value = '');
+        openApp('vendor', r.name); pushLogin('vendor', r.name, suMob); askLock(() => show('app'));
+      } else er.textContent = r.msg || tr('net');
+    } finally { b.disabled = false; }
+  });
+  // ---------- Forgot PIN: free email OTP, through the vendor or staff portal ----------
+  let fpRole = '', fpMob = '';
+  async function fpAsk(role, mobile) {
+    if (!(await ready(role))) return { ok: false, reason: 'net' };
+    const p = wait(role, d => d.fp === 'start', 30000);
+    wins[role].postMessage({ dvForgotStart: { mobile } }, '*');
+    return (await p) || { ok: false, reason: 'net' };
+  }
+  async function fpSend(btn) {
+    const mobile = ($('fp-mob').value || '').replace(/\D/g, '').slice(-10); $('fp-er').textContent = '';
+    if (mobile.length !== 10) { $('fp-er').textContent = tr('mob10'); return; }
+    btn.disabled = true;
+    try {
+      let r = await fpAsk('vendor', mobile), role = 'vendor';
+      if (!r.ok && r.reason === 'notfound') { r = await fpAsk('staff', mobile); role = 'staff'; }
+      if (r.ok) { fpRole = role; fpMob = mobile; $('fp-to').textContent = tr('otpto') + (r.to || ''); $('fp1').classList.add('hide'); $('fp2').classList.remove('hide'); $('fp-otp').focus(); }
+      else $('fp-er').textContent = r.reason === 'net' ? tr('net') : r.reason === 'notfound' ? tr('nf') : String(r.msg || '').replace(/^Error:\s*/, '');
+    } finally { btn.disabled = false; }
+  }
+  $('fpb').addEventListener('click', () => { $('fp-mob').value = ($('mob').value || '').replace(/\D/g, ''); $('fp-er').textContent = ''; $('fp1').classList.remove('hide'); $('fp2').classList.add('hide'); show('fp'); });
+  $('fp-back').addEventListener('click', () => show('login'));
+  $('fp-send').addEventListener('click', e => fpSend(e.currentTarget));
+  $('fp-re').addEventListener('click', e => { $('fp-mob').value = fpMob; fpSend(e.currentTarget); });
+  $('fp-go').addEventListener('click', async e => {
+    askPush();
+    const otp = $('fp-otp').value.replace(/\D/g, ''), pin = $('fp-pin').value.replace(/\D/g, ''), b = e.currentTarget; $('fp-er').textContent = '';
+    if (otp.length !== 6) { $('fp-er').textContent = tr('otp6'); return; }
+    if (pin.length < 4) { $('fp-er').textContent = tr('pin4'); return; }
+    if (pin !== $('fp-pin2').value.replace(/\D/g, '')) { $('fp-er').textContent = tr('same'); return; }
+    b.disabled = true;
+    try {
+      const p = wait(fpRole, d => d.fp === 'finish', 30000);
+      wins[fpRole].postMessage({ dvForgotFinish: { mobile: fpMob, otp, pin } }, '*');
+      const r = (await p) || { ok: false, reason: 'net' };
+      if (r.ok) {
+        LS('dv-role', fpRole); LS('dv-name', r.name || ''); ['fp-otp','fp-pin','fp-pin2'].forEach(k => $(k).value = '');
+        LS('dv-mob', fpMob); openApp(fpRole, r.name); pushLogin(fpRole, r.name, fpMob); askLock(() => show('app'));
+      } else $('fp-er').textContent = r.reason === 'net' ? tr('net') : String(r.msg || '').replace(/^Error:\s*/, '');
+    } finally { b.disabled = false; }
+  });
+  $('eye').addEventListener('click', () => { const p = $('pin'); p.type = p.type === 'password' ? 'text' : 'password'; $('eye').textContent = p.type === 'password' ? tr('show') : tr('hide'); });
+  $('office').addEventListener('click', () => { window.location.href = URLS.admin; });
+  $('mn').addEventListener('click', () => $('menu').classList.toggle('on'));
+  $('rl').addEventListener('click', () => { const r = LS('dv-role'); Object.keys(frames).forEach(k => { if (!frames[k].classList.contains('hide')) { delete wins[k]; frames[k].src = URLS[k]; } }); });
+  $('m-priv').addEventListener('click', () => { window.location.href = 'privacy.html'; });
+  $('m-out').addEventListener('click', () => {
+    $('menu').classList.remove('on');
+    Object.keys(wins).forEach(r => { try { wins[r].postMessage({ dvLogout: true }, '*'); } catch (e) {} });
+    os(async O => { await O.logout(); }); LS('dv-role', null); LS('dv-name', null); LS('dv-mob', null); ['dv-lock-cred','dv-lock-hash','dv-lock-salt','dv-lock-skip'].forEach(k => LS(k, null));
+    setTimeout(() => { Object.keys(frames).forEach(r => { frames[r].remove(); delete frames[r]; delete wins[r]; }); }, 800);
+    show('login');
+  });
+  // start: a remembered vendor/staff goes straight in (the portal restores its own session)
+  const role = LS('dv-role');
+  setTimeout(() => {
+    if (role === 'vendor' || role === 'staff') { frame(role, false); pushLogin(role, LS('dv-name'), LS('dv-mob')); if (lockOn()) lockNow(() => openApp(role, LS('dv-name'))); else openApp(role, LS('dv-name')); }
+    else if (location.hash === '#signup') openSignup();
+    else show('login');
+  }, 700);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
