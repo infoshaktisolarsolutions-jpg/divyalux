@@ -160,8 +160,9 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
         <label for="su-dist" data-en="District" data-hi="जिला">District</label>
         <div class="in"><input id="su-dist" list="dists" autocomplete="address-level2" maxlength="40" placeholder="Lucknow"></div>
         <datalist id="dists"><option value="Agra"><option value="Aligarh"><option value="Ambedkar Nagar"><option value="Amethi"><option value="Amroha"><option value="Auraiya"><option value="Ayodhya"><option value="Azamgarh"><option value="Baghpat"><option value="Bahraich"><option value="Ballia"><option value="Balrampur"><option value="Banda"><option value="Barabanki"><option value="Bareilly"><option value="Basti"><option value="Bhadohi"><option value="Bijnor"><option value="Budaun"><option value="Bulandshahr"><option value="Chandauli"><option value="Chitrakoot"><option value="Deoria"><option value="Etah"><option value="Etawah"><option value="Farrukhabad"><option value="Fatehpur"><option value="Firozabad"><option value="Gautam Buddha Nagar"><option value="Ghaziabad"><option value="Ghazipur"><option value="Gonda"><option value="Gorakhpur"><option value="Hamirpur"><option value="Hapur"><option value="Hardoi"><option value="Hathras"><option value="Jalaun"><option value="Jaunpur"><option value="Jhansi"><option value="Kannauj"><option value="Kanpur Dehat"><option value="Kanpur Nagar"><option value="Kasganj"><option value="Kaushambi"><option value="Kheri"><option value="Kushinagar"><option value="Lalitpur"><option value="Lucknow"><option value="Maharajganj"><option value="Mahoba"><option value="Mainpuri"><option value="Mathura"><option value="Mau"><option value="Meerut"><option value="Mirzapur"><option value="Moradabad"><option value="Muzaffarnagar"><option value="Pilibhit"><option value="Pratapgarh"><option value="Prayagraj"><option value="Raebareli"><option value="Rampur"><option value="Saharanpur"><option value="Sambhal"><option value="Sant Kabir Nagar"><option value="Shahjahanpur"><option value="Shamli"><option value="Shravasti"><option value="Siddharthnagar"><option value="Sitapur"><option value="Sonbhadra"><option value="Sultanpur"><option value="Unnao"><option value="Varanasi"></datalist>
-        <div class="hint" style="margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:13px" data-en="Payment terms: 100% advance by UPI for each file. Work starts once payment is confirmed. Most files are completed within 7 working days." data-hi="पेमेंट शर्त: हर फाइल का 100% एडवांस UPI से। पेमेंट कन्फर्म होते ही काम शुरू। ज़्यादातर फाइलें 7 वर्किंग दिनों में पूरी।">Payment terms: 100% advance by UPI for each file. Work starts once payment is confirmed. Most files are completed within 7 working days.</div>
-        <label class="chk" style="margin-top:12px"><input type="checkbox" id="su-ok"> <span data-en="I agree to the payment terms and privacy policy" data-hi="मैं पेमेंट शर्तों और प्राइवेसी पॉलिसी से सहमत हूँ">I agree to the payment terms and privacy policy</span></label>
+        <label for="su-ref" data-en="Referral code (optional)" data-hi="रेफ़रल कोड (वैकल्पिक)">Referral code (optional)</label>
+        <div class="in"><input id="su-ref" maxlength="12" autocapitalize="characters" placeholder="e.g. NK"></div>
+        <label class="chk" style="margin-top:12px"><input type="checkbox" id="su-ok"> <span data-en="I agree to the terms and privacy policy" data-hi="मैं शर्तों और प्राइवेसी पॉलिसी से सहमत हूँ">I agree to the terms and privacy policy</span></label>
         <button class="btn" id="su-send" type="button" data-en="Continue" data-hi="आगे बढ़ें">Continue</button>
       </div>
       <div id="su2" class="hide">
@@ -243,7 +244,7 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
 
 <section class="scr" id="app">
   <div class="bar"><img class="logo" src="icons/logo.jpg" alt="Divyalux Solar"><b id="ttl">Divyalux</b><button id="rl" aria-label="Refresh">⟳</button><button id="mn" aria-label="Menu">⋮</button></div>
-  <div class="menu" id="menu"><button id="m-lock" data-en="🔒 App lock" data-hi="🔒 ऐप लॉक">🔒 App lock</button><button id="m-out" data-en="Log out" data-hi="लॉगआउट">Log out</button><button id="m-priv" data-en="Privacy policy" data-hi="प्राइवेसी पॉलिसी">Privacy policy</button><button id="m-ext" style="display:none" data-en="↗ Open in browser" data-hi="↗ ब्राउज़र में खोलें">↗ Open in browser</button></div>
+  <div class="menu" id="menu"><button id="m-lock" data-en="🔒 App lock" data-hi="🔒 ऐप लॉक">🔒 App lock</button><button id="m-out" data-en="Log out" data-hi="लॉगआउट">Log out</button><button id="m-priv" data-en="Privacy policy" data-hi="प्राइवेसी पॉलिसी">Privacy policy</button><button id="m-alert" style="display:none" data-en="🔔 Office alerts on this phone" data-hi="🔔 इस फोन पर ऑफ़िस अलर्ट">🔔 Office alerts on this phone</button><button id="m-ext" style="display:none" data-en="↗ Open in browser" data-hi="↗ ब्राउज़र में खोलें">↗ Open in browser</button></div>
   <div class="stage" id="stage"><div class="ld" id="ld"><span class="spin"></span><span data-en="Opening your account…" data-hi="आपका अकाउंट खुल रहा है…">Opening your account…</span></div></div>
 </section>
 
@@ -416,13 +417,13 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
     suType = b.dataset.t; document.querySelectorAll('#su .seg button').forEach(x => x.classList.toggle('on', x === b));
     $('su-firmw').style.display = suType === 'vendor' ? '' : 'none';
   }));
-  function openSignup() { $('su-er').textContent = ''; $('su1').classList.remove('hide'); $('su2').classList.add('hide'); show('su'); if (!wins.vendor) ready('vendor'); }
+  function openSignup() { try { const rc = new URLSearchParams(location.search).get('ref'); if (rc) $('su-ref').value = rc.toUpperCase().slice(0, 12); } catch (e) {} $('su-er').textContent = ''; $('su1').classList.remove('hide'); $('su2').classList.add('hide'); show('su'); if (!wins.vendor) ready('vendor'); }
   $('sub').addEventListener('click', openSignup);
   $('su-back').addEventListener('click', () => show('login'));
   $('su-edit').addEventListener('click', () => { $('su2').classList.add('hide'); $('su1').classList.remove('hide'); });
   $('su-send').addEventListener('click', async e => {
     const b = e.currentTarget, er = $('su-er'); er.textContent = '';
-    const o = { type: suType, name: $('su-name').value.trim(), firm: $('su-firm').value.trim(), mobile: $('su-mob').value.replace(/\D/g, '').slice(-10), email: $('su-mail').value.trim(), district: $('su-dist').value.trim() };
+    const o = { type: suType, name: $('su-name').value.trim(), firm: $('su-firm').value.trim(), mobile: $('su-mob').value.replace(/\D/g, '').slice(-10), email: $('su-mail').value.trim(), district: $('su-dist').value.trim(), ref: $('su-ref').value.trim().toUpperCase() };
     if (o.name.length < 3) { er.textContent = tr('name'); return; }
     if (suType === 'vendor' && o.firm.length < 3) { er.textContent = tr('firm'); return; }
     if (!/^[6-9]\d{9}$/.test(o.mobile)) { er.textContent = tr('mob10'); return; }
@@ -499,13 +500,21 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
   $('eye').addEventListener('click', () => { const p = $('pin'); p.type = p.type === 'password' ? 'text' : 'password'; $('eye').textContent = p.type === 'password' ? tr('show') : tr('hide'); });
   // office (admin) opens inside the app too; 'Open in browser' stays in the menu as a fallback
   function openOffice() {
-    LS('dv-role', 'admin'); LS('dv-name', ''); openApp('admin', ''); $('m-ext').style.display = '';
+    LS('dv-role', 'admin'); LS('dv-name', ''); openApp('admin', ''); $('m-ext').style.display = ''; $('m-alert').style.display = '';
     // if Google sign-in is needed the office page stays blank inside the app: offer the browser after a few seconds
     clearTimeout(openOffice.t); openOffice.t = setTimeout(() => { if ($('app').classList.contains('on') && frames.admin && !frames.admin.classList.contains('hide')) $('oh').classList.add('on'); }, 9000);
   }
   $('oh-go').addEventListener('click', () => { $('oh').classList.remove('on'); window.open(URLS.admin, '_blank'); });
   $('oh-x').addEventListener('click', () => $('oh').classList.remove('on'));
   $('office').addEventListener('click', () => { if (lockOn()) lockNow(openOffice); else openOffice(); });
+  // office alerts: the owner types the key from SETTINGS (ADMIN_ALERT_KEY) once; only phones with that key get office pushes
+  $('m-alert').addEventListener('click', () => {
+    $('menu').classList.remove('on'); askPush();
+    const k = (prompt(lang === 'hi' ? 'ऑफ़िस अलर्ट की (Master sheet → SETTINGS → ADMIN_ALERT_KEY):' : 'Office alert key (Master sheet → SETTINGS → ADMIN_ALERT_KEY):') || '').trim().toUpperCase();
+    if (!k) return;
+    os(async O => { O.User.addTag('akey', k); });
+    LS('dv-akey', '1'); alert(lang === 'hi' ? 'ऑफ़िस अलर्ट चालू। नया अकाउंट, नई फाइल या UPI क्लेम आने पर इस फोन पर सूचना आएगी।' : 'Office alerts are on. This phone will be notified of new accounts, new files and UPI claims.');
+  });
   $('m-ext').addEventListener('click', () => { $('menu').classList.remove('on'); window.open(URLS.admin, '_blank'); });
   $('mn').addEventListener('click', () => $('menu').classList.toggle('on'));
   $('rl').addEventListener('click', () => { const r = LS('dv-role'); Object.keys(frames).forEach(k => { if (!frames[k].classList.contains('hide')) { delete wins[k]; frames[k].src = URLS[k]; } }); });
@@ -522,7 +531,7 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
   setTimeout(() => {
     if (role === 'admin') { if (lockOn()) lockNow(openOffice); else openOffice(); }
     else if (role === 'vendor' || role === 'staff') { frame(role, false); pushLogin(role, LS('dv-name'), LS('dv-mob')); if (lockOn()) lockNow(() => openApp(role, LS('dv-name'))); else openApp(role, LS('dv-name')); }
-    else if (location.hash === '#signup') openSignup();
+    else if (location.hash === '#signup' || /[?&]ref=/.test(location.search)) openSignup();
     else show('login');
     if (!role) warm();
   }, 700);
