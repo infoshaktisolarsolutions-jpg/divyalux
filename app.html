@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#0b1f1a">
 <meta name="description" content="Divyalux - net metering services app for vendors, staff and office.">
 <title>Divyalux</title>
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -89,6 +91,11 @@ input{flex:1;background:transparent;border:0;outline:0;color:var(--ink);font:500
 #su .hide{display:none}
 img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 #oh{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9999;display:none;align-items:center;gap:8px;background:#12352c;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.4)}#oh.on{display:flex}#oh span{flex:1}#oh button{border:0;border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer}#oh-go{background:var(--g);color:#05261b}#oh-x{background:transparent;color:var(--ink);font-size:18px}
+#tour{position:fixed;inset:0;z-index:10000;background:rgba(4,15,12,.78);display:none;align-items:flex-end;justify-content:center}#tour.on{display:flex}
+#tour .tb{width:100%;max-width:440px;background:#12352c;border:1px solid var(--line);border-radius:22px 22px 0 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));animation:fade .3s ease}
+#tour .ts{display:none;text-align:center}#tour .ts.on{display:block}#tour .ti{font-size:46px}#tour h3{margin:8px 0 6px;font-size:20px}#tour p{margin:0;color:var(--mut);font-size:15px;line-height:1.5}
+#tour .td{display:flex;justify-content:center;gap:6px;margin:18px 0}#tour .td i{width:8px;height:8px;border-radius:50%;background:var(--line)}#tour .td i.on{background:var(--g);width:22px;border-radius:6px}
+#tour .tr{display:flex;gap:10px}#tour .tr button{flex:1;padding:13px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;cursor:pointer}#tour .tr .y{background:var(--g);color:#05261b;border:0}
 </style>
 <script>
 // "Install app" like any downloadable web app (Chrome/Edge: one tap; iPhone: Share → Add to Home Screen)
@@ -248,6 +255,13 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
   <div class="stage" id="stage"><div class="ld" id="ld"><span class="spin"></span><span data-en="Opening your account…" data-hi="आपका अकाउंट खुल रहा है…">Opening your account…</span></div></div>
 </section>
 
+<div id="tour" role="dialog" aria-modal="true"><div class="tb">
+  <div class="ts on"><div class="ti">📄</div><h3 data-en="Send a file in 1 minute" data-hi="1 मिनट में फाइल भेजें">Send a file in 1 minute</h3><p data-en="Tap “Send a new file”, choose the service and take photos of the bill and feasibility. That's it." data-hi="“नई फाइल भेजें” दबाएँ, सर्विस चुनें और बिल व फिज़िबिलिटी की फोटो लें। बस।">Tap “Send a new file”, choose the service and take photos of the bill and feasibility. That's it.</p></div>
+  <div class="ts"><div class="ti">📍</div><h3 data-en="Track every stage" data-hi="हर स्टेज देखें">Track every stage</h3><p data-en="“My files” shows where each file is — indent, meter, configuration, inspection, completed. You also get a notification when it moves." data-hi="“मेरी फाइलें” में हर फाइल का स्टेज दिखता है — इंडेंट, मीटर, कॉन्फ़िगरेशन, इंस्पेक्शन, पूरा। स्टेज बदलने पर सूचना भी आती है।">“My files” shows where each file is — indent, meter, configuration, inspection, completed. You also get a notification when it moves.</p></div>
+  <div class="ts"><div class="ti">💳</div><h3 data-en="Pay and download receipts" data-hi="पेमेंट करें, रसीद पाएँ">Pay and download receipts</h3><p data-en="Pay by any UPI app from “Payments”, enter the UTR, and download receipts or your full ledger as PDF any time." data-hi="“पेमेंट” में किसी भी UPI ऐप से पेमेंट करें, UTR डालें और रसीद या पूरा खाता PDF में कभी भी डाउनलोड करें।">Pay by any UPI app from “Payments”, enter the UTR, and download receipts or your full ledger as PDF any time.</p></div>
+  <div class="td"><i class="on"></i><i></i><i></i></div>
+  <div class="tr"><button type="button" id="tour-skip" data-en="Skip" data-hi="छोड़ें">Skip</button><button type="button" id="tour-next" class="y" data-en="Next" data-hi="आगे">Next</button></div>
+</div></div>
 <div id="oh"><span data-en="Office page blank? It needs a one-time Google sign-in." data-hi="ऑफ़िस पेज खाली है? एक बार Google साइन-इन चाहिए।">Office page blank? It needs a one-time Google sign-in.</span><button id="oh-go" type="button" data-en="Open & sign in" data-hi="खोलें और साइन-इन करें">Open &amp; sign in</button><button id="oh-x" type="button" aria-label="Close">×</button></div>
 <script>
 {
@@ -393,7 +407,7 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
         if ($('rem').checked) LS('dv-role', role); else LS('dv-role', null);
         LS('dv-name', r.name || ''); $('pin').value = '';
         openApp(role, r.name); frame(role, true); LS('dv-mob', mobile); pushLogin(role, r.name, mobile);
-        if ($('rem').checked) askLock(() => show('app'));
+        if ($('rem').checked) askLock(() => { show('app'); maybeTour(role); }); else maybeTour(role);
       } else {
         $('er').textContent = r.reason === 'nopin' ? tr('nopin') : r.reason === 'net' ? tr('net')
           : (r.msg && /15|बहुत|Too many/i.test(r.msg) ? r.msg : tr('bad'));
@@ -453,10 +467,18 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
       const r = (await p) || { ok: false, msg: tr('net') };
       if (r.ok) {
         LS('dv-role', 'vendor'); LS('dv-name', r.name || ''); LS('dv-mob', suMob); ['su-otp','su-pin','su-pin2'].forEach(k => $(k).value = '');
-        openApp('vendor', r.name); pushLogin('vendor', r.name, suMob); askLock(() => show('app'));
+        openApp('vendor', r.name); pushLogin('vendor', r.name, suMob); askLock(() => { show('app'); maybeTour('vendor'); });
       } else er.textContent = r.msg || tr('net');
     } finally { b.disabled = false; }
   });
+  // ---------- first-login tour (vendors and customers, shown once) ----------
+  let tStep = 0;
+  function tourShow(i) { tStep = i; document.querySelectorAll('#tour .ts').forEach((x, k) => x.classList.toggle('on', k === i)); document.querySelectorAll('#tour .td i').forEach((x, k) => x.classList.toggle('on', k === i));
+    $('tour-next').textContent = i === 2 ? (lang === 'hi' ? 'शुरू करें' : "Let's start") : (lang === 'hi' ? 'आगे' : 'Next'); }
+  function tourEnd() { $('tour').classList.remove('on'); LS('dv-tour', '1'); }
+  function maybeTour(role) { if (role !== 'vendor' || LS('dv-tour')) return; setTimeout(() => { if ($('app').classList.contains('on')) { tourShow(0); $('tour').classList.add('on'); } }, 2500); }
+  $('tour-next').addEventListener('click', () => { if (tStep >= 2) tourEnd(); else tourShow(tStep + 1); });
+  $('tour-skip').addEventListener('click', tourEnd);
   // ---------- Forgot PIN: free email OTP, through the vendor or staff portal ----------
   let fpRole = '', fpMob = '';
   async function fpAsk(role, mobile) {
