@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1f1a">
+<title>Pay Divyalux by UPI</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(600px 400px at 50% -10%,rgba(52,211,153,.22),transparent),#0b1f1a;color:#eafff6;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;padding:20px}
+.c{width:100%;max-width:380px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:24px;text-align:center}
+img.l{width:64px;height:64px;border-radius:18px;object-fit:cover}
+.to{color:#9fc7b8;font-size:14px;margin:10px 0 2px}.amt{font-size:40px;font-weight:800;margin:4px 0}
+.btn{display:block;width:100%;margin-top:16px;padding:15px;border-radius:16px;border:0;background:linear-gradient(135deg,#34d399,#0f9d6b);color:#05261b;font-weight:800;font-size:17px;text-decoration:none}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.apps a{padding:10px 4px;border-radius:12px;border:1px solid rgba(255,255,255,.14);color:#eafff6;text-decoration:none;font-size:13px;font-weight:600}
+#qr{margin:14px auto 0;background:#fff;padding:10px;border-radius:14px;width:max-content;display:none}
+.h{color:#9fc7b8;font-size:13px;margin-top:14px}.err{color:#ff8a8a}
+</style>
+</head>
+<body>
+<div class="c" id="c">
+  <img class="l" src="icons/logo.jpg" alt="Divyalux Solar">
+  <div class="to" id="to"></div>
+  <div class="amt" id="amt"></div>
+  <a class="btn" id="go">Pay by UPI</a>
+  <div class="apps"><a id="gp">Google Pay</a><a id="pp">PhonePe</a><a id="pt">Paytm</a></div>
+  <div id="qr"></div>
+  <p class="h" id="hint">After paying, send the UTR / transaction number to Divyalux or enter it in the Divyalux app under Payments.<br>पेमेंट के बाद UTR नंबर Divyalux ऐप में डालें या भेजें।</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), pa = (q.get('pa') || '').trim(), pn = (q.get('pn') || 'Divyalux').trim(), am = Number(q.get('am') || 0), tn = (q.get('tn') || '').trim();
+  if (!/^[\w.\-]{2,}@[\w.\-]{2,}$/.test(pa)) { document.getElementById('c').innerHTML = '<p class="err">This payment link is not valid. Please ask Divyalux for a new link.</p>'; return; }
+  var qs = 'pa=' + encodeURIComponent(pa) + '&pn=' + encodeURIComponent(pn) + (am > 0 ? '&am=' + am.toFixed(2) : '') + '&cu=INR' + (tn ? '&tn=' + encodeURIComponent('Divyalux ' + tn) : '');
+  var upi = 'upi://pay?' + qs;
+  document.getElementById('to').textContent = 'Paying ' + pn + ' · ' + pa;
+  document.getElementById('amt').textContent = am > 0 ? '₹' + am.toLocaleString('en-IN') : '';
+  document.getElementById('go').href = upi;
+  document.getElementById('gp').href = 'tez://upi/pay?' + qs;
+  document.getElementById('pp').href = 'phonepe://pay?' + qs;
+  document.getElementById('pt').href = 'paytmmp://pay?' + qs;
+  // on a computer: show a QR to scan with the phone
+  if (!/android|iphone|ipad|ipod/i.test(navigator.userAgent)) {
+    try { var qr = qrcode(0, 'M'); qr.addData(upi); qr.make(); var b = document.getElementById('qr'); b.innerHTML = qr.createSvgTag(5, 0); b.style.display = 'block'; } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>

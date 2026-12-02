@@ -339,6 +339,8 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
     if (!/\.googleusercontent\.com$/.test(new URL(e.origin).hostname)) return;
     const d = e.data || {};
     if (d.dvShare && d.dvShare.b64) { sharePdf(d.dvShare); return; }
+    // office app (after the owner's Admin PIN) hands over the office alert key: this phone then gets office alerts too
+    if (d.dvOffice && d.dvOffice.akey) { const k = String(d.dvOffice.akey).toUpperCase().slice(0, 20); if (LS('dv-akey') !== k) { os(async O => { O.User.addTag('akey', k); O.User.addTag('role', 'admin'); }); LS('dv-akey', k); } return; }
     if (!d.dvPortal) return;
     if (d.ready) { wins[d.dvPortal] = e.source; if (!frames[d.dvPortal].classList.contains('hide')) $('ld').classList.add('off'); }
     for (let i = waiters.length - 1; i >= 0; i--) if (waiters[i].role === d.dvPortal && waiters[i].test(d)) { waiters[i].done(d); waiters.splice(i, 1); }
