@@ -328,7 +328,7 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
   function frame(role, visible) {
     if (!frames[role]) {
       const f = document.createElement('iframe');
-      f.title = 'Divyalux ' + NAMES[role]; f.allow = 'camera; clipboard-write; web-share'; f.src = URLS[role];
+      f.title = 'Divyalux ' + NAMES[role]; f.allow = 'camera; clipboard-write; web-share; geolocation'; f.src = URLS[role];
       f.addEventListener('load', () => { if (role === 'admin' && !f.classList.contains('hide')) $('ld').classList.add('off'); });
       $('stage').appendChild(f); frames[role] = f;
     }
