@@ -70,7 +70,14 @@ input{flex:1;background:transparent;border:0;outline:0;color:var(--ink);font:500
 .stage{position:relative;flex:1}
 .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b1f1a}
 .stage iframe.hide{visibility:hidden}
-.ld{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--mut);font-size:14px;background:var(--bg);transition:opacity .35s}
+.ld{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;gap:12px;padding:16px;color:var(--mut);font-size:13px;background:var(--bg);transition:opacity .35s;overflow:hidden}
+.sk{border-radius:16px;background:linear-gradient(90deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.11) 40%,rgba(255,255,255,.05) 80%);background-size:300% 100%;animation:shim 1.3s linear infinite}
+.sk.hero{height:118px;border-radius:20px}.sk.row{height:64px}.sk.chips{height:38px;width:70%;border-radius:999px}
+.skg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.skg .sk{height:68px}
+@keyframes shim{from{background-position:100% 0}to{background-position:-200% 0}}
+.ldt{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:4px}
+#net{position:fixed;top:0;left:0;right:0;z-index:10001;padding:calc(6px + env(safe-area-inset-top)) 12px 6px;text-align:center;font-size:13px;font-weight:600;background:#b45309;color:#fff;transform:translateY(-100%);transition:transform .25s}#net.on{transform:none}
+button:active,.btn:active,.office:active,.btn2:active{transform:scale(.98)}
 .ld.off{opacity:0;pointer-events:none}
 .scr.on{animation:fade .28s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
@@ -252,7 +259,7 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
 <section class="scr" id="app">
   <div class="bar"><img class="logo" src="icons/logo.jpg" alt="Divyalux Solar"><b id="ttl">Divyalux</b><button id="rl" aria-label="Refresh">⟳</button><button id="mn" aria-label="Menu">⋮</button></div>
   <div class="menu" id="menu"><button id="m-lock" data-en="🔒 App lock" data-hi="🔒 ऐप लॉक">🔒 App lock</button><button id="m-out" data-en="Log out" data-hi="लॉगआउट">Log out</button><button id="m-priv" data-en="Privacy policy" data-hi="प्राइवेसी पॉलिसी">Privacy policy</button><button id="m-alert" style="display:none" data-en="🔔 Office alerts on this phone" data-hi="🔔 इस फोन पर ऑफ़िस अलर्ट">🔔 Office alerts on this phone</button><button id="m-ext" style="display:none" data-en="↗ Open in browser" data-hi="↗ ब्राउज़र में खोलें">↗ Open in browser</button></div>
-  <div class="stage" id="stage"><div class="ld" id="ld"><span class="spin"></span><span data-en="Opening your account…" data-hi="आपका अकाउंट खुल रहा है…">Opening your account…</span></div></div>
+  <div class="stage" id="stage"><div class="ld" id="ld" aria-busy="true"><div class="sk hero"></div><div class="skg"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><div class="sk chips"></div><div class="sk row"></div><div class="sk row"></div><div class="sk row"></div><div class="ldt"><span class="spin" style="width:16px;height:16px;border-width:2px"></span><span data-en="Opening your account…" data-hi="आपका अकाउंट खुल रहा है…">Opening your account…</span></div></div></div>
 </section>
 
 <div id="tour" role="dialog" aria-modal="true"><div class="tb">
@@ -263,6 +270,7 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
   <div class="tr"><button type="button" id="tour-skip" data-en="Skip" data-hi="छोड़ें">Skip</button><button type="button" id="tour-next" class="y" data-en="Next" data-hi="आगे">Next</button></div>
 </div></div>
 <div id="np" role="dialog"><b data-en="🔔 Get updates instantly" data-hi="🔔 अपडेट तुरंत पाएँ">🔔 Get updates instantly</b><p data-en="File stage changes, payments and new work will reach this phone as notifications." data-hi="फाइल का स्टेज, पेमेंट और नया काम इस फोन पर सूचना बनकर आएगा।">File stage changes, payments and new work will reach this phone as notifications.</p><div class="r"><button class="n" id="np-n" type="button" data-en="Later" data-hi="बाद में">Later</button><button class="y" id="np-y" type="button" data-en="Turn on" data-hi="चालू करें">Turn on</button></div></div>
+<div id="net" role="status" data-en="No internet — showing your last saved data" data-hi="इंटरनेट नहीं है — आख़िरी सेव डेटा दिख रहा है">No internet — showing your last saved data</div>
 <div id="oh"><span data-en="Office page blank? It needs a one-time Google sign-in." data-hi="ऑफ़िस पेज खाली है? एक बार Google साइन-इन चाहिए।">Office page blank? It needs a one-time Google sign-in.</span><button id="oh-go" type="button" data-en="Open & sign in" data-hi="खोलें और साइन-इन करें">Open &amp; sign in</button><button id="oh-x" type="button" aria-label="Close">×</button></div>
 <script>
 {
@@ -578,13 +586,17 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
   });
   // start: a remembered vendor/staff goes straight in (the portal restores its own session)
   const role = LS('dv-role');
-  setTimeout(() => {
+  (() => {
     if (role === 'admin') { if (lockOn()) lockNow(openOffice); else openOffice(); }
     else if (role === 'vendor' || role === 'staff') { frame(role, false); pushLogin(role, LS('dv-name'), LS('dv-mob')); if (lockOn()) lockNow(() => openApp(role, LS('dv-name'))); else openApp(role, LS('dv-name')); }
     else if (location.hash === '#signup' || /[?&]ref=/.test(location.search)) openSignup();
     else show('login');
     if (!role) warm(); else setTimeout(() => { try { ready(role); } catch (e) {} }, 0);
-  }, 700);
+  })();
+  const netUp = () => $('net').classList.toggle('on', !navigator.onLine);
+  window.addEventListener('online', netUp); window.addEventListener('offline', netUp); netUp();
+  // light tap feedback on Android, like payment apps
+  document.addEventListener('click', e => { try { if (e.target.closest('.btn,.btn2,.office,#np button,.menu button') && navigator.vibrate) navigator.vibrate(8); } catch (x) {} }, true);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>
