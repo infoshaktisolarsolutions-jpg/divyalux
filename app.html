@@ -262,6 +262,7 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
   <div class="td"><i class="on"></i><i></i><i></i></div>
   <div class="tr"><button type="button" id="tour-skip" data-en="Skip" data-hi="छोड़ें">Skip</button><button type="button" id="tour-next" class="y" data-en="Next" data-hi="आगे">Next</button></div>
 </div></div>
+<div id="np" role="dialog"><b data-en="🔔 Get updates instantly" data-hi="🔔 अपडेट तुरंत पाएँ">🔔 Get updates instantly</b><p data-en="File stage changes, payments and new work will reach this phone as notifications." data-hi="फाइल का स्टेज, पेमेंट और नया काम इस फोन पर सूचना बनकर आएगा।">File stage changes, payments and new work will reach this phone as notifications.</p><div class="r"><button class="n" id="np-n" type="button" data-en="Later" data-hi="बाद में">Later</button><button class="y" id="np-y" type="button" data-en="Turn on" data-hi="चालू करें">Turn on</button></div></div>
 <div id="oh"><span data-en="Office page blank? It needs a one-time Google sign-in." data-hi="ऑफ़िस पेज खाली है? एक बार Google साइन-इन चाहिए।">Office page blank? It needs a one-time Google sign-in.</span><button id="oh-go" type="button" data-en="Open & sign in" data-hi="खोलें और साइन-इन करें">Open &amp; sign in</button><button id="oh-x" type="button" aria-label="Close">×</button></div>
 <script>
 {
@@ -313,13 +314,13 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
   function show(id) { document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === id)); }
   // warm up both portals in the background while the person types, so Log in answers quickly
   let warmed = false;
-  function warm() { if (warmed) return; warmed = true; setTimeout(() => { try { ready('vendor'); ready('staff'); } catch (e) {} }, 300); }
+  function warm() { if (warmed) return; warmed = true; try { ready('vendor'); ready('staff'); } catch (e) {} }
   document.addEventListener('focusin', e => { if (e.target && /^(mob|pin|su-mob|fp-mob)$/.test(e.target.id)) warm(); });
   // a portal frame; the portal's own page (inside Google's frames) talks to us with postMessage
   function frame(role, visible) {
     if (!frames[role]) {
       const f = document.createElement('iframe');
-      f.title = 'Divyalux ' + NAMES[role]; f.allow = 'camera; clipboard-write'; f.src = URLS[role];
+      f.title = 'Divyalux ' + NAMES[role]; f.allow = 'camera; clipboard-write; web-share'; f.src = URLS[role];
       f.addEventListener('load', () => { if (role === 'admin' && !f.classList.contains('hide')) $('ld').classList.add('off'); });
       $('stage').appendChild(f); frames[role] = f;
     }
@@ -328,10 +329,21 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
   }
   window.addEventListener('message', e => {
     if (!/\.googleusercontent\.com$/.test(new URL(e.origin).hostname)) return;
-    const d = e.data || {}; if (!d.dvPortal) return;
+    const d = e.data || {};
+    if (d.dvShare && d.dvShare.b64) { sharePdf(d.dvShare); return; }
+    if (!d.dvPortal) return;
     if (d.ready) { wins[d.dvPortal] = e.source; if (!frames[d.dvPortal].classList.contains('hide')) $('ld').classList.add('off'); }
     for (let i = waiters.length - 1; i >= 0; i--) if (waiters[i].role === d.dvPortal && waiters[i].test(d)) { waiters[i].done(d); waiters.splice(i, 1); }
   });
+  // bill / receipt PDF from a portal page: open the phone's share sheet (WhatsApp etc.) directly, download only on a computer
+  async function sharePdf(o) {
+    try {
+      const bin = atob(o.b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      const name = String(o.name || 'Divyalux.pdf'), file = new File([u], name, { type: 'application/pdf' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(a.href); }, 5000);
+    } catch (e) {}
+  }
   function wait(role, test, ms) {
     return new Promise(res => { const w = { role, test, done: res }; waiters.push(w); setTimeout(() => { const i = waiters.indexOf(w); if (i > -1) { waiters.splice(i, 1); res(null); } }, ms); });
   }
@@ -346,7 +358,16 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
     wins[role].postMessage({ dvLogin: { mobile, pin } }, '*');
     return (await p) || { ok: false, reason: 'net' };
   }
+  // phones that logged in before notifications existed were never asked: ask once here (one system "Allow" popup)
+  function maybeAskPush() {
+    try {
+      if (!('Notification' in window) || Notification.permission !== 'default') return;
+      const later = Number(LS('dv-np-later') || 0); if (later && Date.now() - later < 3 * 86400000) return;
+      setTimeout(() => { if ($('app').classList.contains('on') && !$('tour').classList.contains('on')) $('np').classList.add('on'); }, 4000);
+    } catch (e) {}
+  }
   function openApp(role, name) {
+    maybeAskPush();
     $('ttl').textContent = (name ? name + ' · ' : '') + NAMES[role];
     $('ld').classList.toggle('off', !!wins[role]);
     frame(role, true); show('app');
@@ -387,7 +408,11 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
   $('sl-go').addEventListener('click', async () => { const p = $('sl-pin').value.replace(/\D/g, ''); if (p.length < 4) { $('sl-er').textContent = tr('pass4'); return; }
     const salt = b64(crypto.getRandomValues(new Uint8Array(16))); LS('dv-lock-salt', salt); LS('dv-lock-hash', await sha(salt + p)); $('sl-pin').value = ''; unlocked(); });
   $('sl-skip').addEventListener('click', () => { LS('dv-lock-skip', '1'); unlocked(); });
-  $('m-lock').addEventListener('click', () => { $('menu').classList.remove('on'); LS('dv-lock-skip', null); if (lockOn()) lockNow(() => show('app')); else askLock(() => show('app')); });
+  function lockLabel() { const b = $('m-lock'); if (!b) return; b.dataset.en = lockOn() ? '🔓 Remove app lock' : '🔒 Set app lock'; b.dataset.hi = lockOn() ? '🔓 ऐप लॉक हटाएँ' : '🔒 ऐप लॉक लगाएँ'; b.textContent = lang === 'hi' ? b.dataset.hi : b.dataset.en; }
+  function lockOff() { ['dv-lock-cred','dv-lock-hash','dv-lock-salt'].forEach(k => LS(k, null)); LS('dv-lock-skip', '1'); lockLabel(); show('app'); alert(lang === 'hi' ? 'ऐप लॉक हटा दिया गया। मेन्यू से कभी भी दोबारा लगा सकते हैं।' : 'App lock removed. You can turn it on again from the menu.'); }
+  // on: confirm with fingerprint / passcode once, then remove. off: set it up.
+  $('m-lock').addEventListener('click', () => { $('menu').classList.remove('on'); if (lockOn()) lockNow(lockOff); else { LS('dv-lock-skip', null); askLock(() => { lockLabel(); show('app'); }); } });
+  $('mn').addEventListener('click', lockLabel);
   // auto-lock after 5 minutes in the background (like banking apps)
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) hiddenAt = Date.now();
@@ -401,8 +426,9 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
     if (pin.length < 4) { $('er').textContent = tr('pin4'); return; }
     const b = $('go'); b.disabled = true; b.innerHTML = '<span class="spin"></span>';
     try {
-      let r = await tryLogin('vendor', mobile, pin), role = 'vendor';
-      if (!r.ok && r.reason === 'notfound') { r = await tryLogin('staff', mobile, pin); role = 'staff'; }
+      const pv = tryLogin('vendor', mobile, pin), ps = tryLogin('staff', mobile, pin);
+      let r = await pv, role = 'vendor';
+      if (!r.ok && (r.reason === 'notfound' || r.reason === 'net')) { const rs = await ps; if (rs.ok || r.reason === 'notfound') { r = rs; role = 'staff'; } }
       if (r.ok) {
         if ($('rem').checked) LS('dv-role', role); else LS('dv-role', null);
         LS('dv-name', r.name || ''); $('pin').value = '';
@@ -416,6 +442,8 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
   });
   // ask for notifications the normal Android way (one system "Allow" popup), inside the tap itself
   function askPush() { try { if (!('Notification' in window) || Notification.permission !== 'default') return; if (window.OneSignal && OneSignal.Notifications && OneSignal.Notifications.requestPermission) OneSignal.Notifications.requestPermission(); else Notification.requestPermission(); } catch (e) {} }
+  $('np-y').addEventListener('click', () => { $('np').classList.remove('on'); askPush(); });
+  $('np-n').addEventListener('click', () => { $('np').classList.remove('on'); LS('dv-np-later', String(Date.now())); });
   // ---------- Push notifications (OneSignal): each phone is tagged with who logged in ----------
   const pushId = (role, name, mob) => role === 'vendor' ? 'v_' + String(name || '').toUpperCase().replace(/[^A-Z0-9]/g, '') : role === 'staff' ? 's_' + String(mob || '').replace(/\D/g, '').slice(-10) : '';
   function os(fn) { try { window.OneSignalDeferred = window.OneSignalDeferred || []; OneSignalDeferred.push(async O => { try { await fn(O); } catch (e) {} }); } catch (e) {} }
@@ -555,7 +583,7 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
     else if (role === 'vendor' || role === 'staff') { frame(role, false); pushLogin(role, LS('dv-name'), LS('dv-mob')); if (lockOn()) lockNow(() => openApp(role, LS('dv-name'))); else openApp(role, LS('dv-name')); }
     else if (location.hash === '#signup' || /[?&]ref=/.test(location.search)) openSignup();
     else show('login');
-    if (!role) warm();
+    if (!role) warm(); else setTimeout(() => { try { ready(role); } catch (e) {} }, 0);
   }, 700);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
