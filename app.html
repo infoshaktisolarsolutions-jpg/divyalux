@@ -97,6 +97,7 @@ button:active,.btn:active,.office:active,.btn2:active{transform:scale(.98)}
 .seg{display:flex;gap:8px;margin:6px 0 4px}.seg button{flex:1;padding:11px 8px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 13px system-ui,sans-serif;cursor:pointer}.seg button.on{border-color:var(--g);background:rgba(52,211,153,.14);color:var(--g)}
 #su .hide{display:none}
 img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#ldr{display:none;text-align:center;padding:4px 20px}#ldr.on{display:block}#ldr p{color:var(--mut);font-size:14px;margin:12px 0 0}
 #oh{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9999;display:none;align-items:center;gap:8px;background:#12352c;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.4)}#oh.on{display:flex}#oh span{flex:1}#oh button{border:0;border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer}#oh-go{background:var(--g);color:#05261b}#oh-x{background:transparent;color:var(--ink);font-size:18px}
 #tour{position:fixed;inset:0;z-index:10000;background:rgba(4,15,12,.78);display:none;align-items:flex-end;justify-content:center}#tour.on{display:flex}
 #tour .tb{width:100%;max-width:440px;background:#12352c;border:1px solid var(--line);border-radius:22px 22px 0 0;padding:26px 22px calc(22px + env(safe-area-inset-bottom));animation:fade .3s ease}
@@ -259,7 +260,7 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
 <section class="scr" id="app">
   <div class="bar"><img class="logo" src="icons/logo.jpg" alt="Divyalux Solar"><b id="ttl">Divyalux</b><button id="rl" aria-label="Refresh">⟳</button><button id="mn" aria-label="Menu">⋮</button></div>
   <div class="menu" id="menu"><button id="m-lock" data-en="🔒 App lock" data-hi="🔒 ऐप लॉक">🔒 App lock</button><button id="m-out" data-en="Log out" data-hi="लॉगआउट">Log out</button><button id="m-priv" data-en="Privacy policy" data-hi="प्राइवेसी पॉलिसी">Privacy policy</button><button id="m-alert" style="display:none" data-en="🔔 Office alerts on this phone" data-hi="🔔 इस फोन पर ऑफ़िस अलर्ट">🔔 Office alerts on this phone</button><button id="m-ext" style="display:none" data-en="↗ Open in browser" data-hi="↗ ब्राउज़र में खोलें">↗ Open in browser</button></div>
-  <div class="stage" id="stage"><div class="ld" id="ld" aria-busy="true"><div class="sk hero"></div><div class="skg"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><div class="sk chips"></div><div class="sk row"></div><div class="sk row"></div><div class="sk row"></div><div class="ldt"><span class="spin" style="width:16px;height:16px;border-width:2px"></span><span data-en="Opening your account…" data-hi="आपका अकाउंट खुल रहा है…">Opening your account…</span></div></div></div>
+  <div class="stage" id="stage"><div class="ld" id="ld" aria-busy="true"><div class="sk hero"></div><div class="skg"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><div class="sk chips"></div><div class="sk row"></div><div class="sk row"></div><div class="sk row"></div><div class="ldt"><span class="spin" style="width:16px;height:16px;border-width:2px"></span><span data-en="Opening your account…" data-hi="आपका अकाउंट खुल रहा है…">Opening your account…</span></div><div id="ldr"><p data-en="The server is taking longer than usual. Please check your internet and try again." data-hi="सर्वर सामान्य से ज़्यादा समय ले रहा है। इंटरनेट जाँचकर दोबारा कोशिश करें।">The server is taking longer than usual. Please check your internet and try again.</p><button class="btn" id="ldr-go" type="button" data-en="↻ Try again" data-hi="↻ दोबारा कोशिश करें">↻ Try again</button></div></div></div>
 </section>
 
 <div id="tour" role="dialog" aria-modal="true"><div class="tb">
@@ -330,9 +331,11 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
       const f = document.createElement('iframe');
       f.title = 'Divyalux ' + NAMES[role]; f.allow = 'camera; clipboard-write; web-share; geolocation'; f.src = URLS[role];
       f.addEventListener('load', () => { if (role === 'admin' && !f.classList.contains('hide')) $('ld').classList.add('off'); });
+      if (!visible) f.classList.add('hide');
       $('stage').appendChild(f); frames[role] = f;
     }
-    Object.keys(frames).forEach(r => frames[r].classList.toggle('hide', r !== role || !visible));
+    // warming a portal in the background (visible = false) must never hide the portal on screen
+    if (visible) Object.keys(frames).forEach(r => frames[r].classList.toggle('hide', r !== role));
     return frames[role];
   }
   window.addEventListener('message', e => {
@@ -381,8 +384,18 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
     $('ttl').textContent = (name ? name + ' · ' : '') + NAMES[role];
     $('ld').classList.toggle('off', !!wins[role]);
     frame(role, true); show('app');
-    setTimeout(() => $('ld').classList.add('off'), 12000);
+    slowWatch(role, 0);
   }
+  // Google's server is sometimes slow to wake up: never leave a blank screen. Reload the portal once by itself, then offer Retry.
+  function slowWatch(role, n) {
+    clearTimeout(slowWatch.t); $('ldr').classList.remove('on');
+    slowWatch.t = setTimeout(() => {
+      if (!$('app').classList.contains('on') || !frames[role] || frames[role].classList.contains('hide') || $('ld').classList.contains('off')) return;
+      if (n === 0) { delete wins[role]; frames[role].src = URLS[role]; slowWatch(role, 1); return; }
+      $('ldr').classList.add('on');
+    }, n === 0 ? 15000 : 20000);
+  }
+  $('ldr-go').addEventListener('click', () => { const r = Object.keys(frames).find(k => !frames[k].classList.contains('hide')); if (!r) return; delete wins[r]; frames[r].src = URLS[r]; slowWatch(r, 1); });
   // ---------- App lock (fingerprint / screen lock via WebAuthn, or an app passcode) ----------
   const enc = s => new TextEncoder().encode(s);
   const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
