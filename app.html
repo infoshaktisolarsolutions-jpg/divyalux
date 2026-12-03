@@ -91,8 +91,9 @@ button:active,.btn:active,.office:active,.btn2:active{transform:scale(.98)}
 .lnk{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0;opacity:.9}
 #fp .hide{display:none}
 #np{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;background:#12352c;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
-#np.on{display:block;animation:fade .3s ease}#np b{display:block;margin-bottom:4px}#np p{margin:0 0 10px;color:var(--mut);font-size:13px}
-#np .r{display:flex;gap:8px}#np button{flex:1;border:0;border-radius:12px;padding:11px;font-weight:700;cursor:pointer}#np .y{background:var(--g);color:#05261b}#np .n{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#nb{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9999;background:#12352c;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
+#nb.on{display:block}#np.on{display:block;animation:fade .3s ease}#np b,#nb b{display:block;margin-bottom:4px}#np p,#nb p{margin:0 0 10px;color:var(--mut);font-size:13px}
+#np .r,#nb .r{display:flex;gap:8px}#np button,#nb button{flex:1;border:0;border-radius:12px;padding:11px;font-weight:700;cursor:pointer}#np .y,#nb .y{background:var(--g);color:#05261b}#np .n{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn2{display:block;width:100%;margin-top:14px;padding:14px;border-radius:14px;border:1px solid var(--g);background:rgba(52,211,153,.08);color:var(--g);font:700 15px system-ui,sans-serif;cursor:pointer}
 .seg{display:flex;gap:8px;margin:6px 0 4px}.seg button{flex:1;padding:11px 8px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 13px system-ui,sans-serif;cursor:pointer}.seg button.on{border-color:var(--g);background:rgba(52,211,153,.14);color:var(--g)}
 #su .hide{display:none}
@@ -270,6 +271,7 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
   <div class="td"><i class="on"></i><i></i><i></i></div>
   <div class="tr"><button type="button" id="tour-skip" data-en="Skip" data-hi="छोड़ें">Skip</button><button type="button" id="tour-next" class="y" data-en="Next" data-hi="आगे">Next</button></div>
 </div></div>
+<div id="nb" role="alert"><b data-en="🔕 Notifications are off on this phone" data-hi="🔕 इस फोन पर सूचनाएँ बंद हैं">🔕 Notifications are off on this phone</b><p data-en="Phone Settings → Apps → Chrome (or Divyalux) → Notifications → Allow. Also: Chrome → ⋮ → Settings → Site settings → Notifications → allow Divyalux." data-hi="फोन Settings → Apps → Chrome (या Divyalux) → Notifications → Allow करें। साथ ही Chrome → ⋮ → Settings → Site settings → Notifications में Divyalux को Allow करें।">Phone Settings → Apps → Chrome (or Divyalux) → Notifications → Allow. Also: Chrome → ⋮ → Settings → Site settings → Notifications → allow Divyalux.</p><div class="r"><button class="y" id="nb-x" type="button" data-en="OK" data-hi="ठीक है">OK</button></div></div>
 <div id="np" role="dialog"><b data-en="🔔 Get updates instantly" data-hi="🔔 अपडेट तुरंत पाएँ">🔔 Get updates instantly</b><p data-en="File stage changes, payments and new work will reach this phone as notifications." data-hi="फाइल का स्टेज, पेमेंट और नया काम इस फोन पर सूचना बनकर आएगा।">File stage changes, payments and new work will reach this phone as notifications.</p><div class="r"><button class="n" id="np-n" type="button" data-en="Later" data-hi="बाद में">Later</button><button class="y" id="np-y" type="button" data-en="Turn on" data-hi="चालू करें">Turn on</button></div></div>
 <div id="net" role="status" data-en="No internet — showing your last saved data" data-hi="इंटरनेट नहीं है — आख़िरी सेव डेटा दिख रहा है">No internet — showing your last saved data</div>
 <div id="oh"><span data-en="Office page blank? It needs a one-time Google sign-in." data-hi="ऑफ़िस पेज खाली है? एक बार Google साइन-इन चाहिए।">Office page blank? It needs a one-time Google sign-in.</span><button id="oh-go" type="button" data-en="Open & sign in" data-hi="खोलें और साइन-इन करें">Open &amp; sign in</button><button id="oh-x" type="button" aria-label="Close">×</button></div>
@@ -466,6 +468,21 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
   // ask for notifications the normal Android way (one system "Allow" popup), inside the tap itself
   function askPush() { try { if (!('Notification' in window) || Notification.permission !== 'default') return; if (window.OneSignal && OneSignal.Notifications && OneSignal.Notifications.requestPermission) OneSignal.Notifications.requestPermission(); else Notification.requestPermission(); } catch (e) {} }
   $('np-y').addEventListener('click', () => { $('np').classList.remove('on'); askPush(); });
+  $('nb-x').addEventListener('click', () => { $('nb').classList.remove('on'); LS('dv-nb-seen', String(Date.now())); });
+  // like other apps: every time a signed-in phone opens the app, make sure notifications are really on
+  function pushHeal() {
+    try {
+      if (!('Notification' in window)) return;
+      if (Notification.permission === 'granted') {
+        os(async O => { const ps = O.User && O.User.PushSubscription; if (ps && !ps.optedIn) await ps.optIn(); });
+      } else if (Notification.permission === 'denied') {
+        const seen = Number(LS('dv-nb-seen') || 0);
+        if (!seen || Date.now() - seen > 86400000) setTimeout(() => { if ($('app').classList.contains('on')) $('nb').classList.add('on'); }, 3000);
+      }
+    } catch (e) {}
+  }
+  // the phone switched notifications back on: re-attach it to the signed-in account
+  os(async O => { try { O.User.PushSubscription.addEventListener('change', ev => { try { const r = LS('dv-role'); if (r && ev.current && ev.current.optedIn) { if (r === 'vendor' || r === 'staff') pushLogin(r, LS('dv-name'), LS('dv-mob')); } } catch (x) {} }); } catch (e) {} });
   $('np-n').addEventListener('click', () => { $('np').classList.remove('on'); LS('dv-np-later', String(Date.now())); });
   // ---------- Push notifications (OneSignal): each phone is tagged with who logged in ----------
   const pushId = (role, name, mob) => role === 'vendor' ? 'v_' + String(name || '').toUpperCase().replace(/[^A-Z0-9]/g, '') : role === 'staff' ? 's_' + String(mob || '').replace(/\D/g, '').slice(-10) : '';
@@ -601,6 +618,7 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
   });
   // start: a remembered vendor/staff goes straight in (the portal restores its own session)
   const role = LS('dv-role');
+  if (role) setTimeout(pushHeal, 1500);
   (() => {
     if (role === 'admin') { if (lockOn()) lockNow(openOffice); else openOffice(); }
     else if (role === 'vendor' || role === 'staff') { frame(role, false); pushLogin(role, LS('dv-name'), LS('dv-mob')); if (lockOn()) lockNow(() => openApp(role, LS('dv-name'))); else openApp(role, LS('dv-name')); }
