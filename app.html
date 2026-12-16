@@ -276,6 +276,8 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
 <div id="net" role="status" data-en="No internet — showing your last saved data" data-hi="इंटरनेट नहीं है — आख़िरी सेव डेटा दिख रहा है">No internet — showing your last saved data</div>
 <div id="oh"><span data-en="Office page blank? It needs a one-time Google sign-in." data-hi="ऑफ़िस पेज खाली है? एक बार Google साइन-इन चाहिए।">Office page blank? It needs a one-time Google sign-in.</span><button id="oh-go" type="button" data-en="Open & sign in" data-hi="खोलें और साइन-इन करें">Open &amp; sign in</button><button id="oh-x" type="button" aria-label="Close">×</button></div>
 <script>
+// do not let another website show this app inside its own page (clickjacking)
+if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.style.display = 'none'; } }
 {
   const URLS = {
     vendor: 'https://script.google.com/macros/s/AKfycby86zV_ooq4pfxRSmyIWOScBZVXYyS8e0CDhH0pdr4JEJAINJUDMfjROFD_bXrwyoZ0bg/exec',
@@ -285,7 +287,10 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
   const NAMES = { vendor: 'Vendor', staff: 'Staff', admin: 'Office' };
   const $ = id => document.getElementById(id);
   const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } };
-  const frames = {}, wins = {}, waiters = [];
+  const frames = {}, wins = {}, orig = {}, waiters = [];
+  // only accept messages from frames inside this app (not from any other Google page)
+  const ours = w => { try { for (let i = 0; i < 5 && w; i++) { if (w.parent === window) return true; if (w.parent === w) break; w = w.parent; } } catch (e) {} return false; };
+  const post = (role, msg) => wins[role].postMessage(msg, orig[role] || '*');
 
   // ---------- Hindi / English ----------
   const MSG = {
@@ -341,13 +346,14 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
     return frames[role];
   }
   window.addEventListener('message', e => {
-    if (!/\.googleusercontent\.com$/.test(new URL(e.origin).hostname)) return;
+    if (!/\.googleusercontent\.com$/.test(new URL(e.origin).hostname) || !ours(e.source)) return;
     const d = e.data || {};
     if (d.dvShare && d.dvShare.b64) { sharePdf(d.dvShare); return; }
     // office app (after the owner's Admin PIN) hands over the office alert key: this phone then gets office alerts too
     if (d.dvOffice && d.dvOffice.akey) { const k = String(d.dvOffice.akey).toUpperCase().slice(0, 20); if (LS('dv-akey') !== k) { os(async O => { O.User.addTag('akey', k); O.User.addTag('role', 'admin'); }); LS('dv-akey', k); } return; }
     if (!d.dvPortal) return;
-    if (d.ready) { wins[d.dvPortal] = e.source; if (!frames[d.dvPortal].classList.contains('hide')) $('ld').classList.add('off'); }
+    if (!frames[d.dvPortal]) return;
+    if (d.ready) { wins[d.dvPortal] = e.source; orig[d.dvPortal] = e.origin; if (!frames[d.dvPortal].classList.contains('hide')) $('ld').classList.add('off'); }
     for (let i = waiters.length - 1; i >= 0; i--) if (waiters[i].role === d.dvPortal && waiters[i].test(d)) { waiters[i].done(d); waiters.splice(i, 1); }
   });
   // bill / receipt PDF from a portal page: open the phone's share sheet (WhatsApp etc.) directly, download only on a computer
@@ -370,7 +376,7 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
   async function tryLogin(role, mobile, pin) {
     if (!(await ready(role))) return { ok: false, reason: 'net' };
     const p = wait(role, d => 'ok' in d, 30000);
-    wins[role].postMessage({ dvLogin: { mobile, pin } }, '*');
+    post(role, { dvLogin: { mobile, pin } });
     return (await p) || { ok: false, reason: 'net' };
   }
   // phones that logged in before notifications existed were never asked: ask once here (one system "Allow" popup)
@@ -516,7 +522,7 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
     try {
       if (!(await ready('vendor'))) { er.textContent = tr('net'); return; }
       const p = wait('vendor', d => d.su === 'start', 30000);
-      wins.vendor.postMessage({ dvSignupStart: o }, '*');
+      post('vendor', { dvSignupStart: o });
       const r = (await p) || { ok: false, msg: tr('net') };
       if (r.ok) { suMob = o.mobile; $('su-to').textContent = tr('otpto') + (r.to || ''); $('su1').classList.add('hide'); $('su2').classList.remove('hide'); $('su-otp').focus(); }
       else er.textContent = r.msg || tr('net');
@@ -531,7 +537,7 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
     b.disabled = true;
     try {
       const p = wait('vendor', d => d.su === 'finish', 40000);
-      wins.vendor.postMessage({ dvSignupFinish: { mobile: suMob, otp, pin } }, '*');
+      post('vendor', { dvSignupFinish: { mobile: suMob, otp, pin } });
       const r = (await p) || { ok: false, msg: tr('net') };
       if (r.ok) {
         LS('dv-role', 'vendor'); LS('dv-name', r.name || ''); LS('dv-mob', suMob); ['su-otp','su-pin','su-pin2'].forEach(k => $(k).value = '');
@@ -552,7 +558,7 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
   async function fpAsk(role, mobile) {
     if (!(await ready(role))) return { ok: false, reason: 'net' };
     const p = wait(role, d => d.fp === 'start', 30000);
-    wins[role].postMessage({ dvForgotStart: { mobile } }, '*');
+    post(role, { dvForgotStart: { mobile } });
     return (await p) || { ok: false, reason: 'net' };
   }
   async function fpSend(btn) {
@@ -579,7 +585,7 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
     b.disabled = true;
     try {
       const p = wait(fpRole, d => d.fp === 'finish', 30000);
-      wins[fpRole].postMessage({ dvForgotFinish: { mobile: fpMob, otp, pin } }, '*');
+      post(fpRole, { dvForgotFinish: { mobile: fpMob, otp, pin } });
       const r = (await p) || { ok: false, reason: 'net' };
       if (r.ok) {
         LS('dv-role', fpRole); LS('dv-name', r.name || ''); ['fp-otp','fp-pin','fp-pin2'].forEach(k => $(k).value = '');
@@ -611,7 +617,7 @@ img.logo{border-radius:22%;object-fit:cover;box-shadow:0 6px 24px rgba(0,0,0,.35
   $('m-priv').addEventListener('click', () => { window.location.href = 'privacy.html'; });
   $('m-out').addEventListener('click', () => {
     $('menu').classList.remove('on');
-    Object.keys(wins).forEach(r => { try { wins[r].postMessage({ dvLogout: true }, '*'); } catch (e) {} });
+    Object.keys(wins).forEach(r => { try { post(r, { dvLogout: true }); } catch (e) {} });
     os(async O => { await O.logout(); }); LS('dv-role', null); LS('dv-name', null); LS('dv-mob', null); ['dv-lock-cred','dv-lock-hash','dv-lock-salt','dv-lock-skip'].forEach(k => LS(k, null));
     setTimeout(() => { Object.keys(frames).forEach(r => { frames[r].remove(); delete frames[r]; delete wins[r]; }); }, 800);
     show('login');
