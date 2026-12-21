@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Delete your account · Divyalux</title>
+<meta name="description" content="How to delete your Divyalux account and data.">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="icons/icon-192.png">
+<style>body{margin:0;background:#fff;color:#14211c;font:16px/1.6 system-ui,sans-serif}main{max-width:720px;margin:auto;padding:32px 20px}h1{font-size:28px;margin-bottom:4px}h2{font-size:18px;margin-top:28px}
+.hi{background:#f2f8f5;border-radius:12px;padding:14px 16px;margin:18px 0}
+label{display:block;font-weight:600;margin:14px 0 6px}input,textarea{width:100%;box-sizing:border-box;font:16px system-ui,sans-serif;padding:12px;border:1px solid #c9d8d0;border-radius:10px}
+button{margin-top:18px;width:100%;padding:14px;border:0;border-radius:12px;background:#0f9d6b;color:#fff;font:600 16px system-ui,sans-serif;cursor:pointer}
+#er{color:#b42318;margin-top:10px}.mut{color:#51655c;font-size:14px}a{color:#0f7a54}</style></head>
+<body><main>
+<h1>Delete your Divyalux account</h1>
+<p class="mut">Divyalux app · Divyalux Solar (a brand of Divya Jyoti LED Lights), Lucknow</p>
+
+<div class="hi" lang="hi">
+<b>अकाउंट डिलीट करें</b><br>
+नीचे अपना रजिस्टर्ड मोबाइल नंबर डालें और "डिलीट रिक्वेस्ट भेजें" दबाएँ। आपका ईमेल ऐप खुलेगा, उसमें भेजें दबाएँ। हम 30 दिन के अंदर आपका अकाउंट और डेटा डिलीट करके ईमेल से बता देंगे। बिल और भुगतान का रिकॉर्ड टैक्स कानून के लिए ज़रूरी समय तक रखा जाता है।
+</div>
+
+<h2>How to delete your account</h2>
+<ol>
+<li>Enter the mobile number you use to log in to Divyalux.</li>
+<li>Press <b>Send delete request</b>. Your email app opens with the request filled in.</li>
+<li>Press Send in your email app.</li>
+</ol>
+<p>We delete your account within 30 days and confirm by email. You can also send the request yourself to <a href="mailto:info.shaktisolarsolutions@gmail.com">info.shaktisolarsolutions@gmail.com</a> with the subject "Delete my Divyalux account" and your registered mobile number.</p>
+
+<form id="f" novalidate>
+<label for="m">Registered mobile number</label>
+<input id="m" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="10-digit mobile number">
+<label for="n">Your name (optional)</label>
+<input id="n" autocomplete="name">
+<label for="r">Reason (optional)</label>
+<textarea id="r" rows="3"></textarea>
+<button type="submit">Send delete request</button>
+<div id="er" role="alert"></div>
+</form>
+
+<h2>What we delete</h2>
+<ul>
+<li>Your account: name, firm name, mobile number, email, district and PIN.</li>
+<li>Your login on this phone and your notification ID.</li>
+<li>Documents and photos you uploaded for files that are closed or that you ask us to cancel.</li>
+</ul>
+
+<h2>What we keep, and for how long</h2>
+<ul>
+<li>Bills, payments received and receipts, for as long as Indian tax and accounting law requires us to keep them.</li>
+<li>Files that are still in progress with the electricity department, until that work is finished or you ask us to cancel it.</li>
+</ul>
+<p>After that, these records are deleted too.</p>
+
+<p class="mut">See also our <a href="privacy.html">Privacy policy</a> and <a href="terms.html">Terms of use</a>.</p>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), m = document.getElementById('m');
+  if (/^\d{10}$/.test(q.get('m') || '')) m.value = q.get('m');
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var mob = m.value.replace(/\D/g, '').slice(-10), er = document.getElementById('er');
+    if (mob.length !== 10) { er.textContent = 'Please enter your 10-digit mobile number. / कृपया 10 अंकों का मोबाइल नंबर डालें।'; return; }
+    er.textContent = '';
+    var body = 'Please delete my Divyalux account and data.\n\nRegistered mobile: ' + mob +
+      '\nName: ' + document.getElementById('n').value.trim() +
+      '\nReason: ' + document.getElementById('r').value.trim() + '\n';
+    location.href = 'mailto:info.shaktisolarsolutions@gmail.com?subject=' + encodeURIComponent('Delete my Divyalux account - ' + mob) + '&body=' + encodeURIComponent(body);
+  });
+})();
+</script>
+</body></html>
