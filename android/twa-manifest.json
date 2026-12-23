@@ -1,0 +1,54 @@
+{
+  "packageId": "com.divyalux.app",
+  "host": "infoshaktisolarsolutions-jpg.github.io",
+  "name": "Divyalux",
+  "launcherName": "Divyalux",
+  "display": "standalone",
+  "themeColor": "#0B1F1A",
+  "themeColorDark": "#000000",
+  "navigationColor": "#0B1F1A",
+  "navigationColorDark": "#0B1F1A",
+  "navigationDividerColor": "#0B1F1A",
+  "navigationDividerColorDark": "#0B1F1A",
+  "backgroundColor": "#0B1F1A",
+  "enableNotifications": true,
+  "startUrl": "/divyalux/app.html",
+  "iconUrl": "https://infoshaktisolarsolutions-jpg.github.io/divyalux/icons/icon-512.png",
+  "maskableIconUrl": "https://infoshaktisolarsolutions-jpg.github.io/divyalux/icons/maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "upload"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "unknown",
+  "webManifestUrl": "https://infoshaktisolarsolutions-jpg.github.io/divyalux/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "locationDelegation": {
+      "enabled": true
+    }
+  },
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://infoshaktisolarsolutions-jpg.github.io/divyalux/",
+  "minSdkVersion": 24,
+  "orientation": "portrait",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": [],
+  "launchHandlerClientMode": "",
+  "displayOverride": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "appVersion": "1.0.0"
+}
