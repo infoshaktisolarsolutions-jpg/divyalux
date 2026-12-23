@@ -28,7 +28,7 @@ img.l{width:64px;height:64px;border-radius:18px;object-fit:cover}
   <div id="qr"></div>
   <p class="h" id="hint">After paying, send the UTR / transaction number to Divyalux or enter it in the Divyalux app under Payments.<br>पेमेंट के बाद UTR नंबर Divyalux ऐप में डालें या भेजें।</p>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="lib/qrcode.js"></script>
 <script>
 (function () {
   var q = new URLSearchParams(location.search), pa = (q.get('pa') || '').trim(), pn = (q.get('pn') || 'Divyalux').trim(), am = Number(q.get('am') || 0), tn = (q.get('tn') || '').trim();
