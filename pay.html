@@ -32,7 +32,10 @@ img.l{width:64px;height:64px;border-radius:18px;object-fit:cover}
 <script>
 (function () {
   var q = new URLSearchParams(location.search), pa = (q.get('pa') || '').trim(), pn = (q.get('pn') || 'Divyalux').trim(), am = Number(q.get('am') || 0), tn = (q.get('tn') || '').trim();
-  if (!/^[\w.\-]{2,}@[\w.\-]{2,}$/.test(pa)) { document.getElementById('c').innerHTML = '<p class="err">This payment link is not valid. Please ask Divyalux for a new link.</p>'; return; }
+  // only Divyalux's own UPI ID may be paid from this page, so nobody can make a fake Divyalux payment link
+  // (keep this list the same as UPI_ID in the Master sheet's SETTINGS)
+  var OWN_UPI = ['8953583134@axl'];
+  if (OWN_UPI.indexOf(pa.toLowerCase()) < 0) { document.getElementById('c').innerHTML = '<p class="err">This payment link is not valid. Please ask Divyalux for a new link.</p>'; return; }
   var qs = 'pa=' + encodeURIComponent(pa) + '&pn=' + encodeURIComponent(pn) + (am > 0 ? '&am=' + am.toFixed(2) : '') + '&cu=INR' + (tn ? '&tn=' + encodeURIComponent('Divyalux ' + tn) : '');
   var upi = 'upi://pay?' + qs;
   document.getElementById('to').textContent = 'Paying ' + pn + ' · ' + pa;
