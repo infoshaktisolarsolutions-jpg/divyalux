@@ -354,6 +354,7 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
     if (d.dvOffice && d.dvOffice.akey) { const k = String(d.dvOffice.akey).toUpperCase().slice(0, 20); if (LS('dv-akey') !== k) { os(async O => { O.User.addTag('akey', k); O.User.addTag('role', 'admin'); }); LS('dv-akey', k); } return; }
     if (!d.dvPortal) return;
     if (!frames[d.dvPortal]) return;
+    if (d.dvPortal === 'vendor' && d.pushId) setVendorPush(d.pushId);
     if (d.ready) { wins[d.dvPortal] = e.source; orig[d.dvPortal] = e.origin; if (!frames[d.dvPortal].classList.contains('hide')) $('ld').classList.add('off'); }
     for (let i = waiters.length - 1; i >= 0; i--) if (waiters[i].role === d.dvPortal && waiters[i].test(d)) { waiters[i].done(d); waiters.splice(i, 1); }
   });
@@ -492,7 +493,13 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
   os(async O => { try { O.User.PushSubscription.addEventListener('change', ev => { try { const r = LS('dv-role'); if (r && ev.current && ev.current.optedIn) { if (r === 'vendor' || r === 'staff') pushLogin(r, LS('dv-name'), LS('dv-mob')); } } catch (x) {} }); } catch (e) {} });
   $('np-n').addEventListener('click', () => { $('np').classList.remove('on'); LS('dv-np-later', String(Date.now())); });
   // ---------- Push notifications (OneSignal): each phone is tagged with who logged in ----------
-  const pushId = (role, name, mob) => role === 'vendor' ? 'v_' + String(name || '').toUpperCase().replace(/[^A-Z0-9]/g, '') : role === 'staff' ? 's_' + String(mob || '').replace(/\D/g, '').slice(-10) : '';
+  // vendor notification ID: a private ID that the vendor portal sends after sign-in (a keyed hash, so nobody can guess another vendor's ID)
+  const pushId = (role, name, mob) => role === 'vendor' ? String(LS('dv-push') || '') : role === 'staff' ? 's_' + String(mob || '').replace(/\D/g, '').slice(-10) : '';
+  function setVendorPush(id) {
+    id = String(id || ''); if (!/^v_[0-9a-f]{32}$/.test(id)) return;
+    const fresh = LS('dv-push') !== id; LS('dv-push', id);
+    if (fresh) os(async O => { await O.login(id); O.User.addTag('role', 'vendor'); });
+  }
   function os(fn) { try { window.OneSignalDeferred = window.OneSignalDeferred || []; OneSignalDeferred.push(async O => { try { await fn(O); } catch (e) {} }); } catch (e) {} }
   function pushLogin(role, name, mob) {
     const id = pushId(role, name, mob); if (!id || id.length < 3) return;
@@ -622,7 +629,7 @@ if (window.top !== window.self) { try { window.top.location = window.self.locati
   $('m-out').addEventListener('click', () => {
     $('menu').classList.remove('on');
     Object.keys(wins).forEach(r => { try { post(r, { dvLogout: true }); } catch (e) {} });
-    os(async O => { await O.logout(); }); LS('dv-role', null); LS('dv-name', null); LS('dv-mob', null); ['dv-lock-cred','dv-lock-hash','dv-lock-salt','dv-lock-skip'].forEach(k => LS(k, null));
+    os(async O => { await O.logout(); }); LS('dv-role', null); LS('dv-name', null); LS('dv-mob', null); LS('dv-push', null); ['dv-lock-cred','dv-lock-hash','dv-lock-salt','dv-lock-skip'].forEach(k => LS(k, null));
     setTimeout(() => { Object.keys(frames).forEach(r => { frames[r].remove(); delete frames[r]; delete wins[r]; }); }, 800);
     show('login');
   });
