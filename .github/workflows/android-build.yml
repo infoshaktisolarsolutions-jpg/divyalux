@@ -14,7 +14,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - name: Show preinstalled Android SDK
+        run: echo "$ANDROID_HOME"; ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools"
       - name: Build release bundle and APK (unsigned)
         working-directory: android
         run: |
